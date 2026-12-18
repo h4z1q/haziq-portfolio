@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Haziq — Vibecoder in Jammu, IN. Neobrutalist case file & evidence board portfolio." />
-  <meta name="theme-color" content="#121212" />
-  <title>FILE // HAZIQ_2026 — Evidence Board</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Crect x='2' y='2' width='28' height='28' fill='%23F2EDE2' stroke='%23E63946' stroke-width='2'/%3E%3Ctext x='6' y='23' font-family='sans-serif' font-weight='900' font-size='18' fill='%23111111'%3EH.%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="HAZIQ — RAW STRUCTURE. SHIPPED FAST." />
+  <meta name="theme-color" content="#EFECE6" />
+  <title>HAZIQ — 2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EFECE6'/%3E%3Crect x='2' y='2' width='28' height='28' fill='%23C82323'/%3E%3Cpath d='M9 8h3v6.5h8V8h3v16h-3v-6.5h-8V24H9V8z' fill='%23111111'/%3E%3C/svg%3E" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X8ELN6HNH7"></script>
@@ -17,46 +17,38 @@
     gtag('config', 'G-X8ELN6HNH7');
   </script>
 
-  <!-- Brutalist Display + Dossier Monospace Fonts -->
+  <!-- Architectural Display + Swiss Monospace -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       NEOBRUTALIST CASE FILE / EVIDENCE BOARD — DESIGN TOKENS
-       Hard rules: 0px-2px border-radius, zero blur shadows, zero gradients.
+       ARCHITECTURAL BRUTALISM / SWISS EDITORIAL PRINT
+       Strict 3-color system: Paper (#EFECE6), Matte Red (#C82323), Ink (#111111)
+       0px border-radius everywhere. 1px solid hairline structure. Zero shadows.
        ========================================================================= */
     :root {
-      --board: #121212;
-      --board-elevated: #1a1a1a;
-      --paper: #F2EDE2;
-      --paper-bone: #EBE5D8;
+      --paper: #EFECE6;
+      --paper-alt: #E6E2DA;
+      --red: #C82323;
       --ink: #111111;
-      --ink-muted: #46433d;
-      --red: #E63946;
-      --yellow: #FFD60A;
-      --green: #4ADE80;
-      --teal: #2EC4B6;
-      --border-dark: 3px solid #111111;
-      --border-light: 2px solid #F2EDE2;
-      --shadow-black: 6px 6px 0px #000000;
-      --shadow-red: 7px 7px 0px #E63946;
-      --shadow-sm: 4px 4px 0px #000000;
-      --snap: 140ms cubic-bezier(0.2, 0, 0, 1);
-      --font-display: 'Archivo Black', 'Space Grotesk', sans-serif;
-      --font-sans: 'Space Grotesk', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ink-sub: #44423D;
+      --rule: 1px solid #111111;
+      --font-display: 'Bebas Neue', Impact, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --snap: 120ms linear;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
+      border-radius: 0;
     }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--board);
-      color: var(--paper);
+      background-color: var(--paper);
+      color: var(--ink);
     }
 
     body {
@@ -65,19 +57,32 @@
       display: flex;
       flex-direction: column;
       font-family: var(--font-mono);
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--paper);
-      background-color: var(--board);
-      /* Subtle evidence-board dot grid */
-      background-image: radial-gradient(rgba(242, 237, 226, 0.11) 1px, transparent 1px);
-      background-size: 24px 24px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      background-color: var(--paper);
+      /* Subtle fine-linen weave texture */
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(17, 17, 17, 0.028) 0px,
+          rgba(17, 17, 17, 0.028) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(17, 17, 17, 0.024) 0px,
+          rgba(17, 17, 17, 0.024) 1px,
+          transparent 1px,
+          transparent 3px
+        );
       overflow-x: hidden;
     }
 
     ::selection {
-      background-color: var(--yellow);
-      color: var(--ink);
+      background-color: var(--red);
+      color: var(--paper);
     }
 
     a {
@@ -87,813 +92,480 @@
 
     button {
       font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      padding: 0;
+      cursor: pointer;
     }
 
     :focus-visible {
-      outline: 3px solid var(--yellow);
+      outline: 2px solid var(--red);
       outline-offset: 2px;
     }
 
     /* =========================================================================
-       1. TOP CLASSIFICATION BAR (STICKY, SLIM)
+       1. TOP HAIRLINE BAR (STICKY, ULTRA-SLIM)
        ========================================================================= */
-    .top-bar {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 30;
       width: 100%;
-      background-color: var(--board);
-      border-bottom: 3px solid var(--paper);
-      padding: 10px 20px;
-    }
-
-    .top-bar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px 18px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .file-id {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--paper);
-    }
-
-    .file-id-tag {
-      background-color: var(--red);
-      color: var(--paper);
-      padding: 2px 6px;
-      border-radius: 1px;
-      font-size: 11px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 3px 10px;
-      border: 2px solid var(--paper);
-      background-color: var(--board-elevated);
-      border-radius: 2px;
-      font-size: 11px;
-    }
-
-    .live-square {
-      width: 9px;
-      height: 9px;
-      background-color: var(--green);
-      border: 1px solid var(--ink);
-      border-radius: 1px;
-      display: inline-block;
-      flex-shrink: 0;
-      animation: pulse-hard 1.6s steps(2, end) infinite;
-    }
-
-    @keyframes pulse-hard {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-link {
-      padding: 3px 8px;
-      border: 2px solid transparent;
-      border-radius: 1px;
-      color: var(--paper);
-      transition: background-color var(--snap), color var(--snap), border-color var(--snap);
-    }
-
-    .nav-link:hover {
-      background-color: var(--yellow);
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    /* =========================================================================
-       BOARD CONTAINER & DECORATIVE RED-STRING LAYER
-       ========================================================================= */
-    .board {
-      position: relative;
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 40px 24px 64px;
-      flex: 1;
-    }
-
-    .red-strings-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      overflow: visible;
-    }
-
-    .red-string-line {
-      fill: none;
-      stroke: var(--red);
-      stroke-width: 2.5;
-      stroke-linecap: square;
-      opacity: 0.72;
-    }
-
-    .red-string-line--dashed {
-      stroke-dasharray: 7 6;
-      opacity: 0.52;
-    }
-
-    .section-anchor {
-      scroll-margin-top: 68px;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* =========================================================================
-       2. HERO / SUBJECT PROFILE ("EXHIBIT A")
-       ========================================================================= */
-    .exhibit-wrap {
-      position: relative;
-      margin-bottom: 56px;
-    }
-
-    .exhibit-tab {
-      display: inline-block;
-      background-color: var(--yellow);
-      color: var(--ink);
-      border: var(--border-dark);
-      border-bottom: none;
-      padding: 4px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-radius: 2px 2px 0 0;
-    }
-
-    .exhibit-card {
-      position: relative;
       background-color: var(--paper);
-      color: var(--ink);
-      border: var(--border-dark);
-      border-radius: 2px;
-      box-shadow: var(--shadow-red);
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      border-bottom: var(--rule);
     }
 
-    .pin-dot {
-      position: absolute;
-      top: -9px;
-      width: 16px;
-      height: 16px;
-      background-color: var(--red);
-      border: 3px solid var(--ink);
-      border-radius: 2px;
-      box-shadow: 2px 2px 0px #000000;
-      z-index: 5;
-    }
-
-    .pin-dot--hero-left {
-      left: 24px;
-    }
-
-    .pin-dot--hero-right {
-      right: 24px;
-    }
-
-    .hero-left {
-      padding: 34px 32px 32px;
-      border-right: 3px solid var(--ink);
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 32px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      gap: 24px;
-    }
-
-    .hero-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .subject-stamp {
-      display: inline-block;
-      background-color: var(--red);
-      color: var(--paper);
-      border: 2px solid var(--ink);
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      transform: rotate(-1.5deg);
-      box-shadow: 3px 3px 0px #111111;
-      border-radius: 1px;
-    }
-
-    .hero-name {
-      font-family: var(--font-display);
-      font-size: clamp(3.1rem, 7vw, 5.2rem);
-      line-height: 0.92;
-      letter-spacing: -0.03em;
-      margin: 8px 0 12px;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .hero-subline {
-      font-family: var(--font-sans);
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.45;
-      color: var(--ink);
-      margin: 0;
-      max-width: 48ch;
-    }
-
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    /* Tactile brutalist button physics */
-    .brutal-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border: var(--border-dark);
-      border-radius: 2px;
-      background-color: var(--paper-bone);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: transform var(--snap), box-shadow var(--snap), background-color var(--snap), color var(--snap);
-    }
-
-    .brutal-btn--primary {
-      background-color: var(--yellow);
-    }
-
-    .brutal-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0px #000000;
-      background-color: var(--yellow);
-    }
-
-    .brutal-btn--primary:hover {
-      background-color: var(--red);
-      color: var(--paper);
-    }
-
-    .brutal-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #000000;
-    }
-
-    .copy-wrap {
-      position: relative;
-      display: inline-flex;
-    }
-
-    .copied-tooltip {
-      position: absolute;
-      top: -34px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-3deg);
-      background-color: var(--ink);
-      color: var(--yellow);
-      border: 2px solid var(--yellow);
-      padding: 3px 9px;
+      gap: 16px;
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      border-radius: 1px;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 110ms linear, transform 110ms linear;
-      z-index: 10;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
-    .copied-tooltip.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) rotate(-3deg) translateY(-3px);
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
     }
 
-    /* Quick Specs Suspect Metadata Grid */
-    .hero-right {
-      background-color: var(--paper-bone);
-      padding: 28px 26px;
+    .brand-square {
+      width: 8px;
+      height: 8px;
+      background-color: var(--red);
+      display: inline-block;
+    }
+
+    .topbar-nav {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
       gap: 20px;
     }
 
-    .specs-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 3px solid var(--ink);
-      padding-bottom: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .spec-box {
-      border: 2px solid var(--ink);
-      background-color: var(--paper);
-      padding: 10px 12px;
-      border-radius: 1px;
-    }
-
-    .spec-label {
-      display: block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 3px;
-    }
-
-    .spec-value {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .dossier-footnote {
-      border-top: 2px dashed var(--ink);
-      padding-top: 12px;
-      font-size: 11px;
-      color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .clearance-badge {
-      background-color: var(--green);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      padding: 2px 7px;
-      font-weight: 800;
-      border-radius: 1px;
-    }
-
-    /* =========================================================================
-       SECTION HEADERS ON DARK BOARD
-       ========================================================================= */
-    .board-section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 28px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--paper);
-    }
-
-    .board-section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
-      letter-spacing: -0.01em;
-      text-transform: uppercase;
-      margin: 0;
-      color: var(--paper);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .board-section-title .marker {
-      background-color: var(--red);
-      color: var(--paper);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border: 2px solid var(--paper);
-      border-radius: 1px;
-      letter-spacing: 0.06em;
-    }
-
-    .board-hint {
-      font-size: 12px;
-      color: #c9c3b8;
-      letter-spacing: 0.04em;
-    }
-
-    /* =========================================================================
-       3. EVIDENCE BOARD / SHIPPED CASE FILES
-       ========================================================================= */
-    .evidence-section {
-      margin-bottom: 64px;
-    }
-
-    .cases-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 30px 26px;
-      align-items: stretch;
-    }
-
-    .case-folder {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform var(--snap);
-      outline: none;
-    }
-
-    .case-folder--1 { transform: rotate(-1.2deg); }
-    .case-folder--2 { transform: rotate(0.8deg); }
-    .case-folder--3 { transform: rotate(-0.5deg); }
-
-    .case-folder:hover,
-    .case-folder:focus-visible {
-      transform: rotate(0deg) translateY(-5px);
-      z-index: 4;
-    }
-
-    .case-folder:active {
-      transform: rotate(0deg) translate(3px, 3px);
-    }
-
-    .folder-tab {
-      align-self: flex-start;
-      background-color: var(--paper-bone);
-      color: var(--ink);
-      border: var(--border-dark);
-      border-bottom: none;
-      padding: 5px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      border-radius: 2px 2px 0 0;
-      position: relative;
-      top: 3px;
-      z-index: 2;
-    }
-
-    .case-card {
-      position: relative;
-      flex: 1;
-      background-color: var(--paper);
-      color: var(--ink);
-      border: var(--border-dark);
-      border-radius: 0 2px 2px 2px;
-      padding: 26px 22px 22px;
-      box-shadow: var(--shadow-black);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: box-shadow var(--snap), background-color var(--snap);
-    }
-
-    .case-folder:hover .case-card,
-    .case-folder:focus-visible .case-card {
-      box-shadow: 9px 9px 0px var(--red);
-    }
-
-    .case-folder:active .case-card {
-      box-shadow: 2px 2px 0px #000000;
-    }
-
-    .pin-dot--case {
-      left: 50%;
-      transform: translateX(-50%);
-      top: -10px;
-    }
-
-    .case-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .case-title {
-      font-family: var(--font-display);
-      font-size: 20px;
-      line-height: 1.15;
-      text-transform: uppercase;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .stamp {
-      display: inline-block;
-      padding: 3px 8px;
-      border: 2px solid var(--ink);
-      border-radius: 1px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 2px 2px 0px #111111;
-    }
-
-    .stamp--live {
-      background-color: var(--green);
-      color: var(--ink);
-    }
-
-    .stamp--local {
-      background-color: var(--yellow);
-      color: var(--ink);
-    }
-
-    .stamp--classified {
-      background-color: var(--red);
-      color: var(--paper);
-      transform: rotate(-3deg);
-    }
-
-    .case-summary {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.55;
-      color: #24221f;
-    }
-
-    /* Fun Redaction Mechanic */
-    .redacted-line {
-      border-top: 2px dashed var(--ink);
-      padding-top: 12px;
-      font-size: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .redacted-label {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .redacted-bar {
-      position: relative;
-      display: inline-block;
-      align-self: flex-start;
-      background-color: var(--ink);
-      color: transparent;
-      padding: 3px 8px;
-      border: 2px solid var(--ink);
-      border-radius: 1px;
-      font-weight: 700;
-      font-size: 12px;
-      user-select: none;
-      cursor: crosshair;
+    .topbar-link {
+      padding: 2px 6px;
       transition: background-color var(--snap), color var(--snap);
     }
 
-    .redacted-bar::after {
-      content: "████████████";
-      position: absolute;
-      inset: 3px 8px;
-      color: var(--ink);
+    .topbar-link:hover {
       background-color: var(--ink);
-      letter-spacing: -0.04em;
-      overflow: hidden;
-      white-space: nowrap;
-      transition: opacity var(--snap);
+      color: var(--paper);
     }
 
-    .case-folder:hover .redacted-bar,
-    .redacted-bar:hover,
-    .redacted-bar.is-revealed {
-      background-color: var(--yellow);
-      color: var(--ink);
-    }
-
-    .case-folder:hover .redacted-bar::after,
-    .redacted-bar:hover::after,
-    .redacted-bar.is-revealed::after {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .tech-tags {
+    /* =========================================================================
+       CANVAS CONTAINER & GENEROUS POSTER MARGINS
+       ========================================================================= */
+    .canvas {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 32px 72px;
+      flex: 1;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      flex-direction: column;
+      gap: 68px;
     }
 
-    .tech-tag {
-      background-color: var(--paper-bone);
+    .section-anchor {
+      scroll-margin-top: 64px;
+    }
+
+    /* =========================================================================
+       2. HERO POSTER BLOCK (ASYMMETRIC ARCHITECTURAL GRID)
+       ========================================================================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .poster-block {
+      background-color: var(--red);
       color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 1px;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 700;
+      padding: 44px 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+      position: relative;
+      border: var(--rule);
     }
 
-    .case-footer {
-      border-top: 2px solid var(--ink);
-      padding-top: 14px;
+    .poster-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+
+    .poster-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(5rem, 13.5vw, 9.6rem);
+      line-height: 0.88;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .poster-sub {
+      margin: 18px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* Architectural Side Column + Contact Grid Edge */
+    .hero-rail {
+      border-top: var(--rule);
+      border-right: var(--rule);
+      border-bottom: var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--paper);
+    }
+
+    .rail-structure {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: var(--rule);
+    }
+
+    .rail-code {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-sub);
+    }
+
+    .arch-glyph {
+      width: 100%;
+      height: 116px;
+      border: var(--rule);
+      position: relative;
+      background-color: var(--paper);
+      margin-top: 16px;
+    }
+
+    .arch-glyph::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 28%;
+      top: 0;
+      bottom: 42%;
+      border-right: var(--rule);
+      border-bottom: var(--rule);
+      background-color: var(--ink);
+    }
+
+    .arch-glyph::after {
+      content: "";
+      position: absolute;
+      left: 38%;
+      right: 0;
+      top: 58%;
+      bottom: 0;
+      border-top: var(--rule);
+      border-left: var(--rule);
+      background-color: var(--red);
+    }
+
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flat-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background-color: var(--paper);
+      border-top: var(--rule);
+      text-align: left;
+      transition: background-color var(--snap), color var(--snap);
     }
 
-    .action-stamp {
-      display: inline-block;
-      padding: 5px 10px;
-      border: 2px solid var(--ink);
-      border-radius: 1px;
+    .flat-btn:first-child {
+      border-top: none;
+    }
+
+    .flat-btn:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .copy-feedback {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--red);
+      transition: color var(--snap);
+    }
+
+    .flat-btn:hover .copy-feedback {
+      color: var(--paper);
+    }
+
+    /* =========================================================================
+       SECTION HEADER (SWISS EDITORIAL)
+       ========================================================================= */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.4vw, 3rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .sec-meta {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-sub);
+    }
+
+    /* =========================================================================
+       3. SELECTED WORK / CASE INDEX (ARCHITECTURAL INDEX TABLE)
+       ========================================================================= */
+    .index-table {
+      border-top: var(--rule);
+      width: 100%;
+    }
+
+    .index-item {
+      border-bottom: var(--rule);
+    }
+
+    .index-trigger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) 110px minmax(0, 1.15fr) 160px;
+      align-items: center;
+      gap: 12px 20px;
+      padding: 18px 12px;
+      text-align: left;
+      background-color: transparent;
+      color: var(--ink);
+      transition: background-color var(--snap), color var(--snap);
+    }
+
+    .index-trigger:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .index-trigger[aria-expanded="true"] {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .index-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .index-status {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-accent {
+      color: var(--red);
+    }
+
+    .index-trigger:hover .status-accent,
+    .index-trigger[aria-expanded="true"] .status-accent {
+      color: var(--paper);
+    }
+
+    .index-stack {
+      font-size: 11px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: var(--ink-sub);
+      transition: color var(--snap);
     }
 
-    .action-stamp--here {
-      background-color: var(--teal);
-      color: var(--ink);
-      box-shadow: 3px 3px 0px #111111;
+    .index-trigger:hover .index-stack,
+    .index-trigger[aria-expanded="true"] .index-stack {
+      color: var(--paper);
     }
 
-    .action-stamp--disabled {
-      background-color: #d6cfc2;
-      color: #46433d;
-      border-style: dashed;
-      cursor: not-allowed;
-    }
-
-    .action-stamp--locked {
-      background-color: var(--ink);
-      color: var(--red);
-      border-color: var(--red);
-    }
-
-    .inspect-cue {
+    .index-tag-col {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .row-tag {
+      border: 1px solid currentColor;
+      padding: 2px 7px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    /* Inline Expanded Architectural Panel */
+    .index-panel {
+      display: none;
+      border-top: var(--rule);
+      background-color: var(--paper-alt);
+      padding: 20px 24px;
+    }
+
+    .index-panel.is-open {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: 18px 32px;
+      align-items: start;
+    }
+
+    .panel-summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .panel-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-sub);
+      border-left: var(--rule);
+      padding-left: 20px;
+    }
+
+    .panel-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       4. TOOLS / STACK ROW (FLAT 1PX-RULED STRIP)
+       ========================================================================= */
+    .tools-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border: var(--rule);
+      background-color: var(--paper);
+    }
+
+    .tool-cell {
+      padding: 15px 12px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink);
-      border-bottom: 2px solid var(--red);
+      border-right: var(--rule);
+      transition: background-color var(--snap), color var(--snap);
+    }
+
+    .tool-cell:last-child {
+      border-right: none;
+    }
+
+    .tool-cell:hover {
+      background-color: var(--ink);
+      color: var(--paper);
     }
 
     /* =========================================================================
-       4. WORKFLOW / TOOLS STRIP
+       5. FOOTER / VISIT LOG
        ========================================================================= */
-    .tools-section {
-      margin-bottom: 64px;
-    }
-
-    .tools-board {
-      position: relative;
-      background-color: var(--board-elevated);
-      border: 3px solid var(--paper);
-      border-radius: 2px;
-      padding: 26px 24px;
-      box-shadow: 6px 6px 0px #000000;
-    }
-
-    .pin-dot--tools {
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .tools-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .tool-tag {
+    .footer {
+      width: 100%;
+      border-top: var(--rule);
       background-color: var(--paper);
-      color: var(--ink);
-      border: 3px solid #000000;
-      border-radius: 2px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      box-shadow: 4px 4px 0px var(--red);
-      transition: transform var(--snap), box-shadow var(--snap), background-color var(--snap);
-      cursor: default;
-    }
-
-    .tool-tag:hover {
-      transform: translate(-2px, -3px);
-      background-color: var(--yellow);
-      box-shadow: 6px 6px 0px #000000;
-    }
-
-    /* =========================================================================
-       5. FOOTER / EVIDENCE LOG (PERSISTENT REDIS COUNTER)
-       ========================================================================= */
-    .evidence-footer {
-      border-top: 3px solid var(--paper);
-      background-color: #0b0b0b;
-      padding: 28px 24px 36px;
-      position: relative;
-      z-index: 2;
+      margin-top: auto;
     }
 
     .footer-inner {
       max-width: 1120px;
       margin: 0 auto;
+      padding: 20px 32px 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px 28px;
+      gap: 14px 24px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
-    .visit-log-block {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .visit-badge {
+    .visit-log {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      align-self: flex-start;
-      background-color: var(--paper);
       color: var(--ink);
-      border: 3px solid #000000;
-      border-radius: 2px;
-      padding: 9px 15px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      box-shadow: 5px 5px 0px var(--red);
     }
 
-    .counter-dot {
-      width: 10px;
-      height: 10px;
-      border: 2px solid var(--ink);
-      border-radius: 1px;
-      background-color: #71717a;
+    .visit-marker {
+      width: 8px;
+      height: 8px;
+      background-color: var(--red);
       display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .counter-dot--ok {
-      background-color: var(--green);
-    }
-
-    .counter-dot--warn {
-      background-color: var(--yellow);
     }
 
     #visit-count {
@@ -901,660 +573,331 @@
       color: var(--ink);
     }
 
-    .visit-subnote {
-      margin: 0;
-      font-size: 11px;
-      color: #bdb7ab;
-      letter-spacing: 0.03em;
-    }
-
-    .footer-right {
+    .footer-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px 16px;
+      gap: 16px;
     }
 
-    .copyright-tag {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--paper);
-      margin-right: 4px;
+    .footer-link {
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 1px;
+      transition: background-color var(--snap), color var(--snap);
     }
 
-    .brutal-btn--dark {
-      background-color: var(--board-elevated);
-      color: var(--paper);
-      border: 2px solid var(--paper);
-      box-shadow: 4px 4px 0px #000000;
-      padding: 7px 12px;
-      font-size: 12px;
-    }
-
-    .brutal-btn--dark:hover {
-      background-color: var(--yellow);
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    /* =========================================================================
-       6. INTERACTIVE DOSSIER MODAL
-       ========================================================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background-color: rgba(10, 10, 10, 0.84);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.is-open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 600px;
-      background-color: var(--paper);
-      color: var(--ink);
-      border: 3px solid var(--ink);
-      border-radius: 2px;
-      box-shadow: 10px 10px 0px var(--red);
-      overflow: hidden;
-      animation: modal-pop 140ms cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    @keyframes modal-pop {
-      from { transform: translate(-4px, -4px); opacity: 0.6; }
-      to { transform: translate(0, 0); opacity: 1; }
-    }
-
-    .modal-topbar {
+    .footer-link:hover {
       background-color: var(--ink);
       color: var(--paper);
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 3px solid var(--ink);
-    }
-
-    .modal-case-code {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--yellow);
-    }
-
-    .modal-close {
-      background-color: var(--red);
-      color: var(--paper);
-      border: 2px solid var(--paper);
-      border-radius: 1px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform var(--snap), background-color var(--snap), color var(--snap);
-    }
-
-    .modal-close:hover {
-      background-color: var(--yellow);
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    .modal-close:active {
-      transform: translate(2px, 2px);
-    }
-
-    .modal-body {
-      padding: 24px 22px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .modal-head-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-title {
-      font-family: var(--font-display);
-      font-size: 26px;
-      line-height: 1.1;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .modal-alert {
-      background-color: var(--ink);
-      color: var(--red);
-      border: 3px solid var(--red);
-      padding: 14px 16px;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: none;
-    }
-
-    .modal-alert.is-visible {
-      display: block;
-    }
-
-    .modal-notes {
-      background-color: var(--paper-bone);
-      border: 2px solid var(--ink);
-      padding: 14px 16px;
-      font-size: 13px;
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    .modal-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-top: 2px solid var(--ink);
-      padding-top: 16px;
     }
 
     /* =========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================= */
-    @media (max-width: 960px) {
-      .exhibit-card {
+    @media (max-width: 880px) {
+      .hero-grid {
         grid-template-columns: 1fr;
       }
-      .hero-left {
-        border-right: none;
-        border-bottom: 3px solid var(--ink);
-        padding: 28px 22px 24px;
+      .hero-rail {
+        border-top: none;
+        border-left: var(--rule);
       }
-      .hero-right {
-        padding: 22px;
-      }
-      .cases-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-      .case-folder--1,
-      .case-folder--2,
-      .case-folder--3 {
-        transform: none;
-      }
-      .red-strings-svg {
+      .rail-structure {
         display: none;
+      }
+      .index-trigger {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+      }
+      .index-stack {
+        grid-column: 1 / -1;
+      }
+      .index-tag-col {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+      .index-panel.is-open {
+        grid-template-columns: 1fr;
+      }
+      .panel-meta {
+        border-left: none;
+        border-top: var(--rule);
+        padding-left: 0;
+        padding-top: 12px;
+      }
+      .tools-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .tool-cell {
+        border-bottom: var(--rule);
+      }
+      .tool-cell:nth-child(3n) {
+        border-right: none;
+      }
+      .tool-cell:nth-last-child(-n+3) {
+        border-bottom: none;
       }
     }
 
     @media (max-width: 560px) {
-      .top-bar {
-        padding: 10px 14px;
+      .topbar-inner {
+        padding: 12px 18px;
       }
-      .top-bar-inner {
-        font-size: 11px;
+      .topbar-nav {
+        gap: 10px;
       }
-      .board {
-        padding: 26px 14px 48px;
+      .canvas {
+        padding: 32px 18px 48px;
+        gap: 48px;
       }
-      .specs-grid {
-        grid-template-columns: 1fr;
+      .poster-block {
+        padding: 28px 22px;
+        min-height: 220px;
       }
-      .evidence-footer {
-        padding: 24px 14px 32px;
+      .tools-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tool-cell:nth-child(3n) {
+        border-right: var(--rule);
+      }
+      .tool-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .tool-cell:nth-last-child(-n+3) {
+        border-bottom: var(--rule);
+      }
+      .tool-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+      .footer-inner {
+        padding: 18px 18px 24px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation: none !important;
         transition: none !important;
-      }
-      .case-folder {
-        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. TOP CLASSIFICATION BAR -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="file-id">
-        <span class="file-id-tag">CLASSIFIED</span>
-        <span>FILE // HAZIQ_2026</span>
-      </div>
+  <!-- 1. TOP HAIRLINE BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-square" aria-hidden="true"></span>
+        <span>HAZIQ</span>
+      </a>
 
-      <div class="status-pill">
-        <span class="live-square" aria-hidden="true"></span>
-        <span>STATUS: SHIPPING FAST</span>
-      </div>
-
-      <nav class="top-nav" aria-label="Section navigation">
-        <a class="nav-link" href="#dossier">DOSSIER</a>
-        <a class="nav-link" href="#evidence">EVIDENCE</a>
-        <a class="nav-link" href="#tools">TOOLS</a>
-        <a class="nav-link" href="#contact">CONTACT</a>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a class="topbar-link" href="#work">WORK</a>
+        <a class="topbar-link" href="#tools">TOOLS</a>
+        <a class="topbar-link" href="#contact">CONTACT</a>
       </nav>
     </div>
   </header>
 
-  <!-- MAIN EVIDENCE BOARD -->
-  <main class="board" id="evidence-board">
+  <main class="canvas" id="top">
 
-    <!-- Decorative red-string SVG overlay behind desktop cards -->
-    <svg class="red-strings-svg" id="red-strings-svg" aria-hidden="true">
-      <path class="red-string-line" id="string-1" d="" />
-      <path class="red-string-line red-string-line--dashed" id="string-2" d="" />
-      <path class="red-string-line" id="string-3" d="" />
-      <path class="red-string-line red-string-line--dashed" id="string-4" d="" />
-      <path class="red-string-line" id="string-5" d="" />
-    </svg>
-
-    <!-- 2. HERO / SUBJECT PROFILE ("EXHIBIT A") -->
-    <section class="exhibit-wrap section-anchor" id="dossier" aria-labelledby="subject-name">
-      <div class="exhibit-tab">EXHIBIT A // SUBJECT PROFILE</div>
-
-      <div class="exhibit-card" id="hero-card">
-        <span class="pin-dot pin-dot--hero-left" aria-hidden="true"></span>
-        <span class="pin-dot pin-dot--hero-right" aria-hidden="true"></span>
-
-        <div class="hero-left">
-          <div>
-            <div class="hero-top-row">
-              <span class="subject-stamp">SUBJECT: VIBECODER</span>
-            </div>
-            <h1 class="hero-name" id="subject-name">HAZIQ</h1>
-            <p class="hero-subline">
-              Jammu, IN &middot; Building &amp; shipping fast without overthinking it.
-            </p>
-          </div>
-
-          <div class="contact-row">
-            <a
-              class="brutal-btn brutal-btn--primary"
-              href="https://github.com/h4z1q"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>GITHUB: @h4z1q &#8599;</span>
-            </a>
-
-            <div class="copy-wrap">
-              <button
-                type="button"
-                class="brutal-btn"
-                data-copy-discord="h4ziqkk"
-                aria-label="Copy Discord handle h4ziqkk"
-              >
-                <span>DISCORD: h4ziqkk [COPY]</span>
-              </button>
-              <span class="copied-tooltip" role="status" aria-live="polite">COPIED!</span>
-            </div>
-          </div>
+    <!-- 2. HERO POSTER BLOCK -->
+    <section class="hero-grid" aria-label="Introduction">
+      <div class="poster-block">
+        <div class="poster-meta">
+          <span>INDEX // 2026</span>
+          <span>01</span>
         </div>
 
-        <aside class="hero-right" aria-label="Suspect Metadata">
-          <div>
-            <div class="specs-header">
-              <span>QUICK SPECS</span>
-              <span>ID #09-IN</span>
-            </div>
-
-            <div class="specs-grid" style="margin-top: 14px;">
-              <div class="spec-box">
-                <span class="spec-label">LOCATION</span>
-                <span class="spec-value">Jammu, IN</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">ROLE</span>
-                <span class="spec-value">Vibecoder</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">OS</span>
-                <span class="spec-value">Linux Mint</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">CLEARANCE</span>
-                <span class="spec-value">Public</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="dossier-footnote">
-            <span>DOSSIER STATE</span>
-            <span class="clearance-badge">ACTIVE // 2026</span>
-          </div>
-        </aside>
+        <div>
+          <h1 class="poster-title">HAZIQ</h1>
+          <p class="poster-sub">RAW STRUCTURE. SHIPPED FAST.</p>
+        </div>
       </div>
+
+      <aside class="hero-rail" aria-label="Structure and contact">
+        <div class="rail-structure">
+          <div class="rail-code">MONOGRAPH // 01</div>
+          <div class="arch-glyph" aria-hidden="true"></div>
+        </div>
+
+        <div class="contact-stack">
+          <a
+            class="flat-btn"
+            href="https://github.com/h4z1q"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>GITHUB / @H4Z1Q</span>
+            <span>&#8599;</span>
+          </a>
+
+          <button
+            type="button"
+            class="flat-btn"
+            data-copy-discord="h4ziqkk"
+            aria-label="Copy Discord handle h4ziqkk"
+          >
+            <span>DISCORD / H4ZIQKK</span>
+            <span class="copy-feedback" data-copy-label>COPY</span>
+          </button>
+        </div>
+      </aside>
     </section>
 
-    <!-- 3. EVIDENCE BOARD / SHIPPED CASE FILES -->
+    <!-- 3. SELECTED WORK / CASE INDEX -->
     <!-- =====================================================================
-         SWAP / ADD CASE FILES HERE:
-         Update any <article class="case-folder"> below AND its matching entry
-         in the CASE_FILES object inside the <script> at the bottom.
+         EDIT OR ADD INDEX ENTRIES BELOW:
+         Duplicate one .index-item block and update its number, stack, and panel.
          ===================================================================== -->
-    <section class="evidence-section section-anchor" id="evidence" aria-labelledby="evidence-heading">
-      <div class="board-section-head">
-        <h2 class="board-section-title" id="evidence-heading">
-          <span class="marker">EVIDENCE BOARD</span>
-          <span>SHIPPED CASE FILES</span>
-        </h2>
-        <span class="board-hint">HOVER / TAP REDACTIONS &bull; CLICK FOLDER TO OPEN DOSSIER</span>
+    <section class="section-anchor" id="work" aria-labelledby="work-heading">
+      <div class="sec-head">
+        <h2 class="sec-title" id="work-heading">SELECTED WORK</h2>
+        <span class="sec-meta">INDEX // 01&ndash;03</span>
       </div>
 
-      <div class="cases-grid">
+      <div class="index-table">
 
-        <!-- CASE #01 -->
-        <article
-          class="case-folder case-folder--1"
-          data-case-id="case-01"
-          tabindex="0"
-          role="button"
-          aria-label="Open dossier for Case 01: This Portfolio plus Redis Counter"
-        >
-          <span class="folder-tab">CASE #01</span>
-          <div class="case-card">
-            <span class="pin-dot pin-dot--case" data-pin="case-01" aria-hidden="true"></span>
+        <!-- 01 -->
+        <div class="index-item">
+          <button
+            type="button"
+            class="index-trigger"
+            aria-expanded="false"
+            aria-controls="panel-01"
+          >
+            <span class="index-name">01 &mdash; PORTFOLIO + REDIS COUNTER</span>
+            <span class="index-status status-accent">LIVE</span>
+            <span class="index-stack">HTML/CSS/JS &middot; REDIS &middot; VERCEL</span>
+            <span class="index-tag-col">
+              <span class="row-tag">CURRENT SITE</span>
+              <span aria-hidden="true">+</span>
+            </span>
+          </button>
 
-            <div>
-              <div class="case-head">
-                <h3 class="case-title">This Portfolio + Redis Counter</h3>
-                <span class="stamp stamp--live">LIVE</span>
-              </div>
-
-              <p class="case-summary" style="margin-top: 12px;">
-                This neobrutalist evidence-board site wired to a decoupled Redis visit counter so the count survives full code rewrites.
-              </p>
-
-              <div class="redacted-line" style="margin-top: 14px;">
-                <span class="redacted-label">DECLASSIFIED NOTE (HOVER / TAP):</span>
-                <span class="redacted-bar" tabindex="0" role="button" aria-label="Reveal hidden note">
-                  ZERO-LOSS REDIS COUNTER
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <div class="tech-tags" style="margin-bottom: 14px;">
-                <span class="tech-tag">HTML/CSS/JS</span>
-                <span class="tech-tag">Redis</span>
-                <span class="tech-tag">GitHub Pages</span>
-              </div>
-
-              <div class="case-footer">
-                <span class="action-stamp action-stamp--here">YOU ARE HERE</span>
-                <span class="inspect-cue">INSPECT &rarr;</span>
-              </div>
+          <div class="index-panel" id="panel-01">
+            <p class="panel-summary">
+              Decoupled Redis visit counter wired so the count survives full code rewrites.
+            </p>
+            <div class="panel-meta">
+              <span><strong>STATUS:</strong> LIVE</span>
+              <span><strong>STACK:</strong> HTML/CSS/JS &middot; REDIS &middot; VERCEL</span>
+              <span><strong>TAG:</strong> CURRENT SITE</span>
             </div>
           </div>
-        </article>
+        </div>
 
-        <!-- CASE #02 -->
-        <article
-          class="case-folder case-folder--2"
-          data-case-id="case-02"
-          tabindex="0"
-          role="button"
-          aria-label="Open dossier for Case 02: Linux and Gaming Configs and Scripts"
-        >
-          <span class="folder-tab">CASE #02</span>
-          <div class="case-card">
-            <span class="pin-dot pin-dot--case" data-pin="case-02" aria-hidden="true"></span>
+        <!-- 02 -->
+        <div class="index-item">
+          <button
+            type="button"
+            class="index-trigger"
+            aria-expanded="false"
+            aria-controls="panel-02"
+          >
+            <span class="index-name">02 &mdash; LINUX &amp; GAMING CONFIGS / SCRIPTS</span>
+            <span class="index-status">LOCAL</span>
+            <span class="index-stack">PYTHON &middot; FABRIC &middot; CARL-BOT</span>
+            <span class="index-tag-col">
+              <span class="row-tag">NO PUBLIC REPO</span>
+              <span aria-hidden="true">+</span>
+            </span>
+          </button>
 
-            <div>
-              <div class="case-head">
-                <h3 class="case-title">Linux &amp; Gaming Configs / Scripts</h3>
-                <span class="stamp stamp--local">LOCAL</span>
-              </div>
-
-              <p class="case-summary" style="margin-top: 12px;">
-                My Minecraft 1.21.11 Fabric setup, Discord bot regex rules, and Python utilities built for daily use.
-              </p>
-
-              <div class="redacted-line" style="margin-top: 14px;">
-                <span class="redacted-label">DECLASSIFIED NOTE (HOVER / TAP):</span>
-                <span class="redacted-bar" tabindex="0" role="button" aria-label="Reveal hidden note">
-                  FABRIC 1.21.11 + REGEX
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <div class="tech-tags" style="margin-bottom: 14px;">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">Fabric</span>
-                <span class="tech-tag">Carl-bot / YAGPDB</span>
-              </div>
-
-              <div class="case-footer">
-                <span class="action-stamp action-stamp--disabled" aria-disabled="true">NO PUBLIC REPO YET</span>
-                <span class="inspect-cue">INSPECT &rarr;</span>
-              </div>
+          <div class="index-panel" id="panel-02">
+            <p class="panel-summary">
+              Minecraft 1.21.11 Fabric setup, Discord regex rules, and daily Python utilities.
+            </p>
+            <div class="panel-meta">
+              <span><strong>STATUS:</strong> LOCAL</span>
+              <span><strong>STACK:</strong> PYTHON &middot; FABRIC &middot; CARL-BOT</span>
+              <span><strong>TAG:</strong> NO PUBLIC REPO</span>
             </div>
           </div>
-        </article>
+        </div>
 
-        <!-- CASE #03 -->
-        <article
-          class="case-folder case-folder--3"
-          data-case-id="case-03"
-          tabindex="0"
-          role="button"
-          aria-label="Open dossier for Case 03: Evidence Pending"
-        >
-          <span class="folder-tab">CASE #03</span>
-          <div class="case-card">
-            <span class="pin-dot pin-dot--case" data-pin="case-03" aria-hidden="true"></span>
+        <!-- 03 -->
+        <div class="index-item">
+          <button
+            type="button"
+            class="index-trigger"
+            aria-expanded="false"
+            aria-controls="panel-03"
+          >
+            <span class="index-name">03 &mdash; UNRELEASED BUILD</span>
+            <span class="index-status">PENDING</span>
+            <span class="index-stack">TBD</span>
+            <span class="index-tag-col">
+              <span aria-hidden="true">+</span>
+            </span>
+          </button>
 
-            <div>
-              <div class="case-head">
-                <h3 class="case-title">Evidence Pending</h3>
-                <span class="stamp stamp--classified">CLASSIFIED</span>
-              </div>
-
-              <p class="case-summary" style="margin-top: 12px;">
-                Reserved classified slot for the next public build. Check back later.
-              </p>
-
-              <div class="redacted-line" style="margin-top: 14px;">
-                <span class="redacted-label">DECLASSIFIED NOTE (HOVER / TAP):</span>
-                <span class="redacted-bar" tabindex="0" role="button" aria-label="Reveal hidden note">
-                  CLEARANCE LOCKED // TBD
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <div class="tech-tags" style="margin-bottom: 14px;">
-                <span class="tech-tag">TBD</span>
-                <span class="tech-tag">IN PROGRESS</span>
-              </div>
-
-              <div class="case-footer">
-                <span class="action-stamp action-stamp--locked">SEALED FILE</span>
-                <span class="inspect-cue">OPEN &rarr;</span>
-              </div>
+          <div class="index-panel" id="panel-03">
+            <p class="panel-summary">
+              Reserved slot for the next public release.
+            </p>
+            <div class="panel-meta">
+              <span><strong>STATUS:</strong> PENDING</span>
+              <span><strong>STACK:</strong> TBD</span>
             </div>
           </div>
-        </article>
+        </div>
 
       </div>
     </section>
 
-    <!-- 4. WORKFLOW / TOOLS STRIP -->
-    <section class="tools-section section-anchor" id="tools" aria-labelledby="tools-heading">
-      <div class="board-section-head">
-        <h2 class="board-section-title" id="tools-heading">
-          <span class="marker">LAB GEAR</span>
-          <span>WORKFLOW / TOOLS</span>
-        </h2>
-        <span class="board-hint">ACTIVE EVIDENCE KIT</span>
+    <!-- 4. TOOLS / STACK ROW -->
+    <section class="section-anchor" id="tools" aria-labelledby="tools-heading">
+      <div class="sec-head">
+        <h2 class="sec-title" id="tools-heading">TOOLS / STACK</h2>
+        <span class="sec-meta">ENVIRONMENT</span>
       </div>
 
-      <div class="tools-board" id="tools-board">
-        <span class="pin-dot pin-dot--tools" data-pin="tools-center" aria-hidden="true"></span>
-        <div class="tools-strip">
-          <span class="tool-tag">HTML/CSS/JS</span>
-          <span class="tool-tag">Python</span>
-          <span class="tool-tag">Linux Mint</span>
-          <span class="tool-tag">Git</span>
-          <span class="tool-tag">Redis</span>
-          <span class="tool-tag">AI-assisted dev</span>
-        </div>
+      <div class="tools-strip" role="list">
+        <span class="tool-cell" role="listitem">HTML/CSS/JS</span>
+        <span class="tool-cell" role="listitem">PYTHON</span>
+        <span class="tool-cell" role="listitem">LINUX MINT</span>
+        <span class="tool-cell" role="listitem">GIT</span>
+        <span class="tool-cell" role="listitem">REDIS</span>
+        <span class="tool-cell" role="listitem">AI-ASSISTED DEV</span>
       </div>
     </section>
 
   </main>
 
-  <!-- 5. FOOTER / EVIDENCE LOG (PERSISTENT REDIS VISIT COUNTER) -->
-  <footer class="evidence-footer section-anchor" id="contact">
+  <!-- 5. FOOTER / VISIT LOG -->
+  <footer class="footer section-anchor" id="contact">
     <div class="footer-inner">
-      <div class="visit-log-block">
-        <div
-          class="visit-badge"
-          title="Stored persistently in Upstash Redis independent of frontend code"
-        >
-          <span class="counter-dot" id="counter-dot" aria-hidden="true"></span>
-          <span>VISITS LOGGED:</span>
-          <span id="visit-count">#___</span>
-        </div>
-        <p class="visit-subnote">
-          Counter decoupled from UI. Wipe the code, the record stays.
-        </p>
+      <div class="visit-log" title="Stored persistently in Upstash Redis">
+        <span class="visit-marker" aria-hidden="true"></span>
+        <span>VISITS LOGGED:</span>
+        <span id="visit-count">#___</span>
       </div>
 
-      <div class="footer-right">
-        <span class="copyright-tag">HAZIQ // 2026</span>
-
-        <div class="copy-wrap">
-          <button
-            type="button"
-            class="brutal-btn brutal-btn--dark"
-            data-copy-discord="h4ziqkk"
-            aria-label="Copy Discord handle h4ziqkk"
-          >
-            <span>DISCORD: h4ziqkk</span>
-          </button>
-          <span class="copied-tooltip" role="status" aria-live="polite">COPIED!</span>
-        </div>
-
+      <div class="footer-links">
         <a
-          class="brutal-btn brutal-btn--dark"
+          class="footer-link"
           href="https://github.com/h4z1q"
           target="_blank"
           rel="noopener noreferrer"
-        >
-          <span>GITHUB: @h4z1q &#8599;</span>
-        </a>
+        >GITHUB / @H4Z1Q</a>
+        <button
+          type="button"
+          class="footer-link"
+          data-copy-discord="h4ziqkk"
+          aria-label="Copy Discord handle h4ziqkk"
+        >DISCORD / H4ZIQKK <span data-copy-label></span></button>
+        <span>HAZIQ // 2026</span>
       </div>
     </div>
   </footer>
 
-  <!-- INTERACTIVE DOSSIER MODAL -->
-  <div
-    class="modal-backdrop"
-    id="dossier-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-    aria-hidden="true"
-  >
-    <div class="modal-sheet">
-      <div class="modal-topbar">
-        <span class="modal-case-code" id="modal-case-id">CASE #01</span>
-        <button type="button" class="modal-close" id="modal-close-btn">[ X ] CLOSE</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="modal-head-row">
-          <h3 class="modal-title" id="modal-title">Case Title</h3>
-          <span class="stamp" id="modal-stamp">LIVE</span>
-        </div>
-
-        <div class="modal-alert" id="modal-alert">
-          ACCESS DENIED / CHECK BACK SOON
-        </div>
-
-        <p class="case-summary" id="modal-summary"></p>
-
-        <p class="modal-notes" id="modal-details"></p>
-
-        <div class="tech-tags" id="modal-tags"></div>
-
-        <div class="modal-meta-row">
-          <span class="action-stamp" id="modal-action">YOU ARE HERE</span>
-          <span style="font-size: 11px; color: var(--ink-muted);">ESC OR CLICK OUTSIDE TO CLOSE</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     /* =========================================================================
-       CASE FILE DOSSIER DATA — edit or add entries here cleanly
-       ========================================================================= */
-    const CASE_FILES = {
-      'case-01': {
-        id: 'CASE #01 // ACTIVE EXHIBIT',
-        title: 'This Portfolio + Redis Counter',
-        stamp: 'LIVE',
-        stampClass: 'stamp--live',
-        summary: 'This neobrutalist evidence-board site wired to a decoupled Redis visit counter so the count survives full code rewrites.',
-        details: 'Frontend lives in a clean static document while /api/visits increments an independent Upstash Redis key (portfolio:visits). Even if the entire UI is deleted or rebuilt from scratch, the logged count stays untouched.',
-        tags: ['HTML/CSS/JS', 'Redis', 'GitHub Pages'],
-        actionText: 'YOU ARE HERE',
-        actionClass: 'action-stamp--here',
-        locked: false,
-      },
-      'case-02': {
-        id: 'CASE #02 // LOCAL ARCHIVE',
-        title: 'Linux & Gaming Configs / Scripts',
-        stamp: 'LOCAL',
-        stampClass: 'stamp--local',
-        summary: 'My Minecraft 1.21.11 Fabric setup, Discord bot regex rules, and Python utilities built for daily use.',
-        details: 'Local productivity and gaming setup running on Linux Mint: performance-tuned Fabric 1.21.11 modpack, Carl-bot & YAGPDB regex moderation filters, and lightweight Python scripts built for everyday workflows.',
-        tags: ['Python', 'Fabric', 'Carl-bot / YAGPDB'],
-        actionText: 'NO PUBLIC REPO YET',
-        actionClass: 'action-stamp--disabled',
-        locked: false,
-      },
-      'case-03': {
-        id: 'CASE #03 // SEALED FILE',
-        title: 'Evidence Pending',
-        stamp: 'CLASSIFIED',
-        stampClass: 'stamp--classified',
-        summary: 'Reserved classified slot for the next public build. Check back later.',
-        details: 'This evidence slot is currently sealed pending the next public ship. Once cleared for public release, full specs and repo links will replace this notice.',
-        tags: ['TBD', 'IN PROGRESS'],
-        actionText: 'SEALED FILE',
-        actionClass: 'action-stamp--locked',
-        locked: true,
-      },
-    };
-
-    /* =========================================================================
-       PERSISTENT VISIT COUNTER (UNCHANGED BACKEND CONTRACT: POST /api/visits)
+       PERSISTENT VISIT COUNTER (UNCHANGED BACKEND: POST /api/visits)
        ========================================================================= */
     (async function trackVisit() {
       const visitCountEl = document.getElementById('visit-count');
-      const counterDotEl = document.getElementById('counter-dot');
 
       try {
         const res = await fetch('/api/visits', {
@@ -1567,24 +910,40 @@
         if (typeof data.visits !== 'number') throw new Error('Invalid counter payload');
 
         visitCountEl.textContent = '#' + data.visits.toLocaleString();
-        counterDotEl.classList.remove('counter-dot--warn');
-        counterDotEl.classList.add('counter-dot--ok');
       } catch (err) {
         console.error('Failed to update visit counter:', err);
         visitCountEl.textContent = '#OFFLINE';
-        counterDotEl.classList.remove('counter-dot--ok');
-        counterDotEl.classList.add('counter-dot--warn');
       }
     })();
 
     /* =========================================================================
-       DISCORD CLICK-TO-COPY WITH FLASHING "COPIED!" TOOLTIP
+       SWISS INDEX ROW EXPANSION
+       ========================================================================= */
+    document.querySelectorAll('.index-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const panelId = trigger.getAttribute('aria-controls');
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+        panel.classList.toggle('is-open', !isOpen);
+
+        const cue = trigger.querySelector('.index-tag-col span[aria-hidden="true"]');
+        if (cue) cue.textContent = isOpen ? '+' : '-';
+      });
+    });
+
+    /* =========================================================================
+       DISCORD CLICK-TO-COPY WITH DEADPAN MONO FEEDBACK
        ========================================================================= */
     document.querySelectorAll('[data-copy-discord]').forEach((btn) => {
       let timer = null;
       btn.addEventListener('click', async () => {
         const handle = btn.getAttribute('data-copy-discord');
-        const tooltip = btn.parentElement.querySelector('.copied-tooltip');
+        const label = btn.querySelector('[data-copy-label]');
+        const defaultText = label && label.closest('.hero-rail') ? 'COPY' : '';
+
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(handle);
@@ -1603,155 +962,15 @@
           console.error('Clipboard copy fallback failed:', err);
         }
 
-        if (tooltip) {
-          tooltip.classList.add('is-visible');
+        if (label) {
+          label.textContent = defaultText ? 'COPIED' : '[COPIED]';
           clearTimeout(timer);
-          timer = setTimeout(() => tooltip.classList.remove('is-visible'), 1400);
+          timer = setTimeout(() => {
+            label.textContent = defaultText;
+          }, 1400);
         }
       });
     });
-
-    /* =========================================================================
-       REDACTION TAP/KEYBOARD REVEAL (WITHOUT TRIGGERING FOLDER MODAL)
-       ========================================================================= */
-    document.querySelectorAll('.redacted-bar').forEach((bar) => {
-      const toggleReveal = (e) => {
-        e.stopPropagation();
-        bar.classList.toggle('is-revealed');
-      };
-      bar.addEventListener('click', toggleReveal);
-      bar.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleReveal(e);
-        }
-      });
-    });
-
-    /* =========================================================================
-       INTERACTIVE DOSSIER MODAL
-       ========================================================================= */
-    const modalBackdrop = document.getElementById('dossier-modal');
-    const modalCloseBtn = document.getElementById('modal-close-btn');
-    const modalCaseId = document.getElementById('modal-case-id');
-    const modalTitle = document.getElementById('modal-title');
-    const modalStamp = document.getElementById('modal-stamp');
-    const modalAlert = document.getElementById('modal-alert');
-    const modalSummary = document.getElementById('modal-summary');
-    const modalDetails = document.getElementById('modal-details');
-    const modalTags = document.getElementById('modal-tags');
-    const modalAction = document.getElementById('modal-action');
-    let lastFocusedEl = null;
-
-    function openCaseModal(caseKey, triggerEl) {
-      const data = CASE_FILES[caseKey];
-      if (!data) return;
-
-      lastFocusedEl = triggerEl || document.activeElement;
-      modalCaseId.textContent = data.id;
-      modalTitle.textContent = data.title;
-      modalStamp.textContent = data.stamp;
-      modalStamp.className = 'stamp ' + data.stampClass;
-      modalSummary.textContent = data.summary;
-      modalDetails.textContent = data.details;
-
-      if (data.locked) {
-        modalAlert.classList.add('is-visible');
-      } else {
-        modalAlert.classList.remove('is-visible');
-      }
-
-      modalTags.innerHTML = '';
-      data.tags.forEach((tag) => {
-        const el = document.createElement('span');
-        el.className = 'tech-tag';
-        el.textContent = tag;
-        modalTags.appendChild(el);
-      });
-
-      modalAction.textContent = data.actionText;
-      modalAction.className = 'action-stamp ' + data.actionClass;
-
-      modalBackdrop.classList.add('is-open');
-      modalBackdrop.setAttribute('aria-hidden', 'false');
-      modalCloseBtn.focus();
-    }
-
-    function closeCaseModal() {
-      modalBackdrop.classList.remove('is-open');
-      modalBackdrop.setAttribute('aria-hidden', 'true');
-      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-        lastFocusedEl.focus();
-      }
-    }
-
-    document.querySelectorAll('.case-folder').forEach((card) => {
-      card.addEventListener('click', () => {
-        openCaseModal(card.getAttribute('data-case-id'), card);
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openCaseModal(card.getAttribute('data-case-id'), card);
-        }
-      });
-    });
-
-    modalCloseBtn.addEventListener('click', closeCaseModal);
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) closeCaseModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalBackdrop.classList.contains('is-open')) {
-        closeCaseModal();
-      }
-    });
-
-    /* =========================================================================
-       DESKTOP RED-STRING PIN CONNECTOR ALIGNMENT
-       ========================================================================= */
-    function drawEvidenceStrings() {
-      const board = document.getElementById('evidence-board');
-      const svg = document.getElementById('red-strings-svg');
-      if (!board || !svg || window.innerWidth <= 960) return;
-
-      const boardRect = board.getBoundingClientRect();
-      const getPinCenter = (selector) => {
-        const el = document.querySelector(selector);
-        if (!el) return null;
-        const r = el.getBoundingClientRect();
-        return {
-          x: r.left - boardRect.left + r.width / 2,
-          y: r.top - boardRect.top + r.height / 2,
-        };
-      };
-
-      const heroRight = getPinCenter('.pin-dot--hero-right');
-      const p1 = getPinCenter('[data-pin="case-01"]');
-      const p2 = getPinCenter('[data-pin="case-02"]');
-      const p3 = getPinCenter('[data-pin="case-03"]');
-      const toolsPin = getPinCenter('[data-pin="tools-center"]');
-
-      const setCurve = (id, a, b, sag) => {
-        const path = document.getElementById(id);
-        if (!path || !a || !b) return;
-        const mx = (a.x + b.x) / 2;
-        const my = (a.y + b.y) / 2 + sag;
-        path.setAttribute('d', `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`);
-      };
-
-      setCurve('string-1', heroRight, p2, 24);
-      setCurve('string-2', p1, p2, 20);
-      setCurve('string-3', p2, p3, 22);
-      setCurve('string-4', p1, toolsPin, 36);
-      setCurve('string-5', p3, toolsPin, 34);
-    }
-
-    window.addEventListener('load', drawEvidenceStrings);
-    window.addEventListener('resize', drawEvidenceStrings);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(drawEvidenceStrings);
-    }
   </script>
 </body>
 </html>

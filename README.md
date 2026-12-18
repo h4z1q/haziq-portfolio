@@ -1,6 +1,6 @@
 # Haziq — Portfolio
 
-A Neobrutalist Case File / Evidence Board portfolio hosted on Vercel with an independent, persistent visit counter backed by Upstash Redis.
+An Architectural Brutalism / Swiss Editorial Print portfolio hosted on Vercel with an independent, persistent visit counter backed by Upstash Redis.
 
 ## Project Structure
 
