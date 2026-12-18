@@ -187,14 +187,13 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
     }
 
     .brand-seal {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       background: var(--crimson);
       color: var(--text);
       display: inline-flex;
@@ -204,27 +203,28 @@
       font-weight: 700;
       font-size: 13px;
       border-radius: 3px;
+      transition: background-color 200ms var(--ease);
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
+    .brand:hover .brand-seal {
+      background: #ef4444;
     }
 
-    .brand-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.14em;
+    .nav-copy-btn {
+      font-size: 11px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-size: 9px;
-      letter-spacing: 0.16em;
       color: var(--text-muted);
-      text-transform: uppercase;
+      transition: color 200ms var(--ease);
+    }
+
+    .nav-copy-btn:hover {
+      color: var(--text);
+    }
+
+    .nav-copy-state {
+      color: var(--crimson);
+      margin-left: 4px;
     }
 
     .nav-links {
@@ -360,6 +360,35 @@
       line-height: 1.65;
     }
 
+    .hero-corner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .ist-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d6d9e0;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ist-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: inline-block;
+    }
+
     .jp-watermark {
       font-family: var(--font-jp);
       writing-mode: vertical-rl;
@@ -367,7 +396,6 @@
       letter-spacing: 0.36em;
       color: rgba(244, 239, 230, 0.34);
       user-select: none;
-      margin-top: 8px;
     }
 
     /* GIANT HAZIQ WORDMARK LAYER (BEHIND FOREGROUND HILL) */
@@ -990,6 +1018,79 @@
     /* =========================================================================
        FOOTER & PERSISTENT REDIS COUNTER
        ========================================================================= */
+    /* =========================================================================
+       LIVE GITHUB ACTIVITY BAR & FOOTER
+       ========================================================================= */
+    .gh-strip {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      position: relative;
+      z-index: 6;
+    }
+
+    .gh-strip-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 13px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .gh-strip-left {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .gh-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .gh-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: inline-block;
+    }
+
+    .gh-activity-text {
+      color: #d6d9e0;
+      overflow-wrap: anywhere;
+    }
+
+    .gh-activity-link {
+      color: var(--text);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      transition: color 200ms var(--ease), border-color 200ms var(--ease);
+    }
+
+    .gh-activity-link:hover {
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .gh-time {
+      color: var(--text-muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
     .footer {
       border-top: 1px solid var(--border);
       background: var(--bg);
@@ -1143,9 +1244,17 @@
       }
       .hero-top {
         padding: 88px 18px 0;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .hero-corner {
+        align-items: flex-start;
       }
       .jp-watermark {
         display: none;
+      }
+      .gh-strip-inner {
+        padding: 12px 18px;
       }
       .hero-wordmark-wrap {
         bottom: 82px;
@@ -1193,18 +1302,28 @@
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="navbar-inner">
-      <a href="#hero" class="brand">
+      <a href="#hero" class="brand" aria-label="Haziq home">
         <span class="brand-seal" aria-hidden="true">H</span>
-        <span class="brand-text">
-          <span class="brand-name">HAZIQ</span>
-          <span class="brand-sub">Systems &middot; Scripts &middot; Web</span>
-        </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a class="nav-link" href="#work">Work</a>
         <a class="nav-link hide-mobile" href="#tools">Tools</a>
-        <a class="nav-link hide-mobile" href="#afterlight">Site</a>
+        <a
+          class="nav-link hide-mobile"
+          href="https://github.com/h4z1q"
+          target="_blank"
+          rel="noopener noreferrer"
+        >@h4z1q &#8599;</a>
+        <button
+          type="button"
+          class="nav-copy-btn hide-mobile"
+          data-copy-discord="h4ziqkk"
+          aria-label="Copy Discord handle h4ziqkk"
+        >
+          <span>Discord: h4ziqkk</span>
+          <span class="nav-copy-state" data-copy-state></span>
+        </button>
         <a class="nav-cta" href="#contact">Contact</a>
       </nav>
     </div>
@@ -1223,13 +1342,19 @@
           <span class="kicker-dot" aria-hidden="true"></span>
           <span>HAZIQ &middot; 2026</span>
         </div>
-        <h1 class="hero-heading">Python, Linux setups, and web builds.</h1>
+        <h1 class="hero-heading">Code, configs &amp; small tools.</h1>
         <p class="hero-sub">
-          Class 9 student building scripts, server tools, and clean websites on Linux Mint.
+          Python scripts, Linux setups, and web builds.
         </p>
       </div>
 
-      <div class="jp-watermark" aria-hidden="true">静寂・構築</div>
+      <div class="hero-corner">
+        <div class="ist-clock" id="ist-clock">
+          <span class="ist-dot" aria-hidden="true"></span>
+          <span id="ist-time">JAMMU &middot; --:-- IST</span>
+        </div>
+        <div class="jp-watermark" aria-hidden="true">静寂・構築</div>
+      </div>
     </div>
 
     <!-- GIANT WORDMARK OVERLAPPED BY FOREGROUND HILL -->
@@ -1375,7 +1500,7 @@
           </div>
           <h3 class="chapter-title">Portfolio + Redis Counter</h3>
           <p class="chapter-copy">
-            My site. Wanted to be able to wipe the whole frontend and redesign it whenever without resetting the visit count, so the count lives separately in Redis on Vercel.
+            My site. Wired to a separate Redis endpoint (api/visits.ts) on Vercel so I can wipe and rebuild the frontend anytime without resetting the visit count.
           </p>
           <div class="chapter-bottom">
             <div class="stack-row">
@@ -1401,7 +1526,7 @@
           </div>
           <h3 class="chapter-title">Linux &amp; Gaming Configs</h3>
           <p class="chapter-copy">
-            Stuff I actually use on Linux Mint: a tuned Minecraft 1.21.11 Fabric setup, Discord regex filters that don't spam false positives, and small Python scripts.
+            Daily-driver stuff on Linux Mint: a tuned Minecraft 1.21.11 Fabric setup, Carl-bot/YAGPDB regex filters, and small Python scripts.
           </p>
           <div class="chapter-bottom">
             <div class="stack-row">
@@ -1422,7 +1547,7 @@
           </div>
           <h3 class="chapter-title">Next Build</h3>
           <p class="chapter-copy">
-            Nothing public here yet. Dropping it when it's done.
+            Nothing public here yet. Dropping it when it's ready.
           </p>
           <div class="chapter-bottom">
             <div class="stack-row">
@@ -1482,6 +1607,22 @@
     </div>
   </section>
 
+  <!-- LIVE GITHUB ACTIVITY BAR -->
+  <div class="gh-strip" id="github-activity-bar" aria-live="polite">
+    <div class="gh-strip-inner">
+      <div class="gh-strip-left">
+        <span class="gh-label">
+          <span class="gh-dot" aria-hidden="true"></span>
+          <span>Latest Push</span>
+        </span>
+        <span class="gh-activity-text" id="gh-activity-text">
+          <a class="gh-activity-link" href="https://github.com/h4z1q" target="_blank" rel="noopener noreferrer">GitHub: @h4z1q</a>
+        </span>
+      </div>
+      <span class="gh-time" id="gh-activity-time"></span>
+    </div>
+  </div>
+
   <!-- FOOTER WITH PERSISTENT REDIS COUNTER -->
   <footer class="footer" id="contact">
     <div class="footer-inner">
@@ -1508,7 +1649,7 @@
           aria-label="Copy Discord handle h4ziqkk"
         >
           <span>Discord / h4ziqkk</span>
-          <span data-copy-state></span>
+          <span data-copy-state style="color: var(--crimson); margin-left: 4px;"></span>
         </button>
         <span>HAZIQ // 2026</span>
       </div>
@@ -1771,7 +1912,136 @@
     })();
 
     /* =========================================================================
-       5. SHOJI LIGHT TOGGLE & DISCORD CLICK-TO-COPY
+       6. LIVE IST CLOCK (JAMMU · HH:MM IST) & GITHUB ACTIVITY FEED
+       ========================================================================= */
+    (function initIstClock() {
+      const clockEl = document.getElementById('ist-time');
+      if (!clockEl) return;
+
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      });
+
+      const updateClock = () => {
+        clockEl.textContent = `JAMMU \u00B7 ${formatter.format(new Date())} IST`;
+      };
+
+      updateClock();
+      setInterval(updateClock, 1000);
+    })();
+
+    (async function loadGitHubActivity() {
+      const textEl = document.getElementById('gh-activity-text');
+      const timeEl = document.getElementById('gh-activity-time');
+      if (!textEl) return;
+
+      const formatRelativeTime = (isoDate) => {
+        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
+        if (diffSec < 60) return 'just now';
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return `${diffMin}m ago`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `${diffHr}h ago`;
+        const diffDay = Math.floor(diffHr / 24);
+        return `${diffDay}d ago`;
+      };
+
+      const renderPush = (repoName, message, dateIso, url) => {
+        const firstLine = (message || 'Updated repository').split('\n')[0];
+        const link = document.createElement('a');
+        link.className = 'gh-activity-link';
+        link.href = url || `https://github.com/${repoName}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = repoName;
+
+        textEl.textContent = '';
+        textEl.appendChild(link);
+        textEl.appendChild(document.createTextNode(` \u2014 ${firstLine}`));
+
+        if (timeEl && dateIso) {
+          timeEl.textContent = formatRelativeTime(dateIso);
+        }
+      };
+
+      try {
+        const eventsRes = await fetch('https://api.github.com/users/h4z1q/events/public', {
+          headers: { Accept: 'application/vnd.github+json' },
+        });
+        if (!eventsRes.ok) throw new Error(`GitHub API HTTP ${eventsRes.status}`);
+
+        const events = await eventsRes.json();
+        const pushEvent = Array.isArray(events)
+          ? events.find((ev) => ev.type === 'PushEvent')
+          : null;
+
+        if (pushEvent && pushEvent.repo && pushEvent.repo.name) {
+          const commits = pushEvent.payload && Array.isArray(pushEvent.payload.commits)
+            ? pushEvent.payload.commits
+            : [];
+          const latestCommit = commits.length ? commits[commits.length - 1] : null;
+          if (latestCommit && latestCommit.message) {
+            renderPush(
+              pushEvent.repo.name,
+              latestCommit.message,
+              pushEvent.created_at,
+              `https://github.com/${pushEvent.repo.name}/commit/${latestCommit.sha || ''}`
+            );
+            return;
+          }
+          // If PushEvent omitted commits array, fetch latest commit from that repo
+          const commitRes = await fetch(`https://api.github.com/repos/${pushEvent.repo.name}/commits?per_page=1`, {
+            headers: { Accept: 'application/vnd.github+json' },
+          });
+          if (commitRes.ok) {
+            const repoCommits = await commitRes.json();
+            if (Array.isArray(repoCommits) && repoCommits[0]) {
+              renderPush(
+                pushEvent.repo.name,
+                repoCommits[0].commit && repoCommits[0].commit.message,
+                (repoCommits[0].commit && repoCommits[0].commit.committer && repoCommits[0].commit.committer.date) || pushEvent.created_at,
+                repoCommits[0].html_url
+              );
+              return;
+            }
+          }
+        }
+
+        // Fallback when events/public is empty (e.g. newly created GitHub account)
+        const reposRes = await fetch('https://api.github.com/users/h4z1q/repos?sort=pushed&per_page=1', {
+          headers: { Accept: 'application/vnd.github+json' },
+        });
+        if (!reposRes.ok) throw new Error(`GitHub repos HTTP ${reposRes.status}`);
+        const repos = await reposRes.json();
+        const latestRepo = Array.isArray(repos) && repos[0] ? repos[0] : null;
+        if (!latestRepo) throw new Error('No public repos');
+
+        const commitsRes = await fetch(`https://api.github.com/repos/${latestRepo.full_name}/commits?per_page=1`, {
+          headers: { Accept: 'application/vnd.github+json' },
+        });
+        if (!commitsRes.ok) throw new Error(`GitHub commits HTTP ${commitsRes.status}`);
+        const commits = await commitsRes.json();
+        const latestCommit = Array.isArray(commits) && commits[0] ? commits[0] : null;
+        if (!latestCommit) throw new Error('No commits');
+
+        renderPush(
+          latestRepo.full_name,
+          latestCommit.commit && latestCommit.commit.message,
+          (latestCommit.commit && latestCommit.commit.committer && latestCommit.commit.committer.date) || latestRepo.pushed_at,
+          latestCommit.html_url
+        );
+      } catch (err) {
+        console.warn('GitHub activity unavailable:', err);
+        textEl.innerHTML = '<a class="gh-activity-link" href="https://github.com/h4z1q" target="_blank" rel="noopener noreferrer">GitHub: @h4z1q</a>';
+        if (timeEl) timeEl.textContent = '';
+      }
+    })();
+
+    /* =========================================================================
+       7. SHOJI LIGHT TOGGLE & DISCORD CLICK-TO-COPY
        ========================================================================= */
     const igniteBtn = document.getElementById('ignite-btn');
     const afterlightEl = document.getElementById('afterlight');
@@ -1809,7 +2079,7 @@
         }
 
         if (stateEl) {
-          stateEl.textContent = 'COPIED!';
+          stateEl.textContent = 'COPIED';
           clearTimeout(timer);
           timer = setTimeout(() => { stateEl.textContent = orig; }, 1400);
         }
