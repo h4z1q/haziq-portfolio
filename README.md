@@ -13,4 +13,4 @@ A dark obsidian bento portfolio hosted on Vercel with an independent, persistent
 The counter lives in an external Upstash Redis database attached to your Vercel team—not inside Git or your HTML files.
 
 - If you delete or rewrite everything inside `public/index.html`, keep `fetch('/api/visits', { method: 'POST' })` (or point your new page at `/api/visits`) and the count continues seamlessly.
-- Even if you delete the entire repository or Vercel project and deploy a new one later, reconnecting the same Upstash Redis store (`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`) keeps the existing `portfolio:visits` value intact.
+- Even if you delete the entire repository or Vercel project and deploy a new one later, reconnecting the same Upstash Redis store (`KV_REST_API_URL` and `KV_REST_API_TOKEN`) keeps the existing `portfolio:visits` value intact.
