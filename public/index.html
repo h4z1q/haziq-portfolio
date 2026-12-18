@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="HAZIQ — RAW STRUCTURE. SHIPPED FAST." />
+  <meta name="description" content="HAZIQ — SYSTEMS, SCRIPTS & EXPERIMENTS." />
   <meta name="theme-color" content="#EFECE6" />
   <title>HAZIQ — 2026</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EFECE6'/%3E%3Crect x='2' y='2' width='28' height='28' fill='%23C82323'/%3E%3Cpath d='M9 8h3v6.5h8V8h3v16h-3v-6.5h-8V24H9V8z' fill='%23111111'/%3E%3C/svg%3E" />
@@ -15,6 +15,11 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-X8ELN6HNH7');
+  </script>
+
+  <!-- Flag JS availability immediately for progressive scroll-reveal enhancement -->
+  <script>
+    document.documentElement.classList.add('has-js');
   </script>
 
   <!-- Architectural Display + Swiss Monospace -->
@@ -37,7 +42,7 @@
       --rule: 1px solid #111111;
       --font-display: 'Bebas Neue', Impact, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-      --snap: 120ms linear;
+      --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -46,7 +51,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       background-color: var(--paper);
       color: var(--ink);
     }
@@ -151,13 +155,35 @@
     }
 
     .topbar-link {
-      padding: 2px 6px;
-      transition: background-color var(--snap), color var(--snap);
+      position: relative;
+      overflow: hidden;
+      padding: 3px 7px;
+      display: inline-block;
     }
 
-    .topbar-link:hover {
+    .topbar-link > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
       background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 0;
+    }
+
+    .topbar-link:hover,
+    .topbar-link:focus-visible {
       color: var(--paper);
+    }
+
+    .topbar-link:hover::before,
+    .topbar-link:focus-visible::before {
+      transform: scaleX(1);
     }
 
     /* =========================================================================
@@ -188,6 +214,12 @@
       align-items: stretch;
     }
 
+    .poster-mask {
+      overflow: hidden;
+      border: var(--rule);
+      background-color: var(--paper);
+    }
+
     .poster-block {
       background-color: var(--red);
       color: var(--ink);
@@ -196,8 +228,8 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 320px;
+      height: 100%;
       position: relative;
-      border: var(--rule);
     }
 
     .poster-meta {
@@ -212,6 +244,10 @@
       margin-bottom: 32px;
     }
 
+    .title-mask {
+      overflow: hidden;
+    }
+
     .poster-title {
       font-family: var(--font-display);
       font-weight: 400;
@@ -223,8 +259,13 @@
       color: var(--ink);
     }
 
+    .sub-mask {
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
     .poster-sub {
-      margin: 18px 0 0;
+      margin: 0;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.16em;
@@ -299,6 +340,8 @@
     }
 
     .flat-btn {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -313,26 +356,45 @@
       background-color: var(--paper);
       border-top: var(--rule);
       text-align: left;
-      transition: background-color var(--snap), color var(--snap);
     }
 
     .flat-btn:first-child {
       border-top: none;
     }
 
-    .flat-btn:hover {
+    .flat-btn > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .flat-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
       background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 0;
+    }
+
+    .flat-btn:hover,
+    .flat-btn:focus-visible {
       color: var(--paper);
+    }
+
+    .flat-btn:hover::before,
+    .flat-btn:focus-visible::before {
+      transform: scaleX(1);
     }
 
     .copy-feedback {
       font-size: 10px;
       letter-spacing: 0.12em;
       color: var(--red);
-      transition: color var(--snap);
     }
 
-    .flat-btn:hover .copy-feedback {
+    .flat-btn:hover .copy-feedback,
+    .flat-btn:focus-visible .copy-feedback {
       color: var(--paper);
     }
 
@@ -379,6 +441,8 @@
     }
 
     .index-trigger {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       display: grid;
       grid-template-columns: minmax(0, 1.5fr) 110px minmax(0, 1.15fr) 160px;
@@ -388,17 +452,33 @@
       text-align: left;
       background-color: transparent;
       color: var(--ink);
-      transition: background-color var(--snap), color var(--snap);
     }
 
-    .index-trigger:hover {
+    .index-trigger > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .index-trigger::before {
+      content: "";
+      position: absolute;
+      inset: 0;
       background-color: var(--ink);
-      color: var(--paper);
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 0;
     }
 
+    .index-trigger:hover,
+    .index-trigger:focus-visible,
     .index-trigger[aria-expanded="true"] {
-      background-color: var(--ink);
       color: var(--paper);
+    }
+
+    .index-trigger:hover::before,
+    .index-trigger:focus-visible::before,
+    .index-trigger[aria-expanded="true"]::before {
+      transform: scaleX(1);
     }
 
     .index-name {
@@ -423,6 +503,7 @@
     }
 
     .index-trigger:hover .status-accent,
+    .index-trigger:focus-visible .status-accent,
     .index-trigger[aria-expanded="true"] .status-accent {
       color: var(--paper);
     }
@@ -432,10 +513,10 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-sub);
-      transition: color var(--snap);
     }
 
     .index-trigger:hover .index-stack,
+    .index-trigger:focus-visible .index-stack,
     .index-trigger[aria-expanded="true"] .index-stack {
       color: var(--paper);
     }
@@ -459,15 +540,28 @@
       white-space: nowrap;
     }
 
-    /* Inline Expanded Architectural Panel */
+    /* Accordion Inline Panel (CSS Grid 0fr -> 1fr smooth height/opacity) */
     .index-panel {
-      display: none;
-      border-top: var(--rule);
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      border-top: 0 solid transparent;
       background-color: var(--paper-alt);
-      padding: 20px 24px;
     }
 
     .index-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      border-top: var(--rule);
+    }
+
+    .index-panel-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .index-panel-content {
+      padding: 20px 24px;
       display: grid;
       grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
       gap: 18px 32px;
@@ -509,6 +603,8 @@
     }
 
     .tool-cell {
+      position: relative;
+      overflow: hidden;
       padding: 15px 12px;
       text-align: center;
       font-size: 11px;
@@ -517,7 +613,21 @@
       text-transform: uppercase;
       color: var(--ink);
       border-right: var(--rule);
-      transition: background-color var(--snap), color var(--snap);
+    }
+
+    .tool-cell > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tool-cell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 0;
     }
 
     .tool-cell:last-child {
@@ -525,8 +635,11 @@
     }
 
     .tool-cell:hover {
-      background-color: var(--ink);
       color: var(--paper);
+    }
+
+    .tool-cell:hover::before {
+      transform: scaleX(1);
     }
 
     /* =========================================================================
@@ -581,14 +694,125 @@
     }
 
     .footer-link {
+      position: relative;
+      overflow: hidden;
       border-bottom: 1px solid var(--ink);
-      padding-bottom: 1px;
-      transition: background-color var(--snap), color var(--snap);
+      padding: 2px 5px;
+      display: inline-block;
     }
 
-    .footer-link:hover {
+    .footer-link > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
       background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 0;
+    }
+
+    .footer-link:hover,
+    .footer-link:focus-visible {
       color: var(--paper);
+    }
+
+    .footer-link:hover::before,
+    .footer-link:focus-visible::before {
+      transform: scaleX(1);
+    }
+
+    /* =========================================================================
+       SWISS / EDITORIAL MOTION SYSTEM (RESPECTS prefers-reduced-motion)
+       Single custom easing: cubic-bezier(0.22, 1, 0.36, 1)
+       ========================================================================= */
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Hero masked entrance (600ms, staggered by 80ms) */
+      @keyframes mask-reveal-up {
+        from {
+          transform: translateY(104%);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes rail-reveal-up {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .poster-block {
+        animation: mask-reveal-up 600ms var(--ease-swiss) 0ms both;
+      }
+
+      .poster-title {
+        animation: mask-reveal-up 600ms var(--ease-swiss) 80ms both;
+      }
+
+      .poster-sub {
+        animation: mask-reveal-up 600ms var(--ease-swiss) 160ms both;
+      }
+
+      .hero-rail {
+        animation: rail-reveal-up 600ms var(--ease-swiss) 240ms both;
+      }
+
+      /* Scroll reveals (one-time 12px upward settle + opacity fade) */
+      html.has-js .reveal-item {
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity 520ms var(--ease-swiss),
+          transform 520ms var(--ease-swiss);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+
+      html.has-js .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Crisp 220ms horizontal fill sweeps & ink inversions */
+      .topbar-link,
+      .flat-btn,
+      .flat-btn .copy-feedback,
+      .index-trigger,
+      .index-trigger .status-accent,
+      .index-trigger .index-stack,
+      .tool-cell,
+      .footer-link {
+        transition: color 220ms var(--ease-swiss);
+      }
+
+      .topbar-link::before,
+      .flat-btn::before,
+      .index-trigger::before,
+      .tool-cell::before,
+      .footer-link::before {
+        transition: transform 220ms var(--ease-swiss);
+      }
+
+      /* Smooth 280ms accordion panel ease */
+      .index-panel {
+        transition:
+          grid-template-rows 280ms var(--ease-swiss),
+          opacity 280ms var(--ease-swiss);
+      }
     }
 
     /* =========================================================================
@@ -616,7 +840,7 @@
         grid-column: 1 / -1;
         justify-content: flex-start;
       }
-      .index-panel.is-open {
+      .index-panel-content {
         grid-template-columns: 1fr;
       }
       .panel-meta {
@@ -673,12 +897,6 @@
         padding: 18px 18px 24px;
       }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-      }
-    }
   </style>
 </head>
 <body>
@@ -692,9 +910,9 @@
       </a>
 
       <nav class="topbar-nav" aria-label="Primary navigation">
-        <a class="topbar-link" href="#work">WORK</a>
-        <a class="topbar-link" href="#tools">TOOLS</a>
-        <a class="topbar-link" href="#contact">CONTACT</a>
+        <a class="topbar-link" href="#work"><span>WORK</span></a>
+        <a class="topbar-link" href="#tools"><span>TOOLS</span></a>
+        <a class="topbar-link" href="#contact"><span>CONTACT</span></a>
       </nav>
     </div>
   </header>
@@ -703,15 +921,21 @@
 
     <!-- 2. HERO POSTER BLOCK -->
     <section class="hero-grid" aria-label="Introduction">
-      <div class="poster-block">
-        <div class="poster-meta">
-          <span>INDEX // 2026</span>
-          <span>01</span>
-        </div>
+      <div class="poster-mask">
+        <div class="poster-block">
+          <div class="poster-meta">
+            <span>INDEX // 2026</span>
+            <span>01</span>
+          </div>
 
-        <div>
-          <h1 class="poster-title">HAZIQ</h1>
-          <p class="poster-sub">RAW STRUCTURE. SHIPPED FAST.</p>
+          <div>
+            <div class="title-mask">
+              <h1 class="poster-title">HAZIQ</h1>
+            </div>
+            <div class="sub-mask">
+              <p class="poster-sub">SYSTEMS, SCRIPTS &amp; EXPERIMENTS.</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -751,7 +975,7 @@
          Duplicate one .index-item block and update its number, stack, and panel.
          ===================================================================== -->
     <section class="section-anchor" id="work" aria-labelledby="work-heading">
-      <div class="sec-head">
+      <div class="sec-head reveal-item">
         <h2 class="sec-title" id="work-heading">SELECTED WORK</h2>
         <span class="sec-meta">INDEX // 01&ndash;03</span>
       </div>
@@ -759,7 +983,7 @@
       <div class="index-table">
 
         <!-- 01 -->
-        <div class="index-item">
+        <div class="index-item reveal-item" style="--reveal-delay: 0ms;">
           <button
             type="button"
             class="index-trigger"
@@ -775,20 +999,24 @@
             </span>
           </button>
 
-          <div class="index-panel" id="panel-01">
-            <p class="panel-summary">
-              Decoupled Redis visit counter wired so the count survives full code rewrites.
-            </p>
-            <div class="panel-meta">
-              <span><strong>STATUS:</strong> LIVE</span>
-              <span><strong>STACK:</strong> HTML/CSS/JS &middot; REDIS &middot; VERCEL</span>
-              <span><strong>TAG:</strong> CURRENT SITE</span>
+          <div class="index-panel" id="panel-01" aria-hidden="true">
+            <div class="index-panel-inner">
+              <div class="index-panel-content">
+                <p class="panel-summary">
+                  Decoupled Redis visit counter wired so the count survives full code rewrites.
+                </p>
+                <div class="panel-meta">
+                  <span><strong>STATUS:</strong> LIVE</span>
+                  <span><strong>STACK:</strong> HTML/CSS/JS &middot; REDIS &middot; VERCEL</span>
+                  <span><strong>TAG:</strong> CURRENT SITE</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- 02 -->
-        <div class="index-item">
+        <div class="index-item reveal-item" style="--reveal-delay: 60ms;">
           <button
             type="button"
             class="index-trigger"
@@ -804,20 +1032,24 @@
             </span>
           </button>
 
-          <div class="index-panel" id="panel-02">
-            <p class="panel-summary">
-              Minecraft 1.21.11 Fabric setup, Discord regex rules, and daily Python utilities.
-            </p>
-            <div class="panel-meta">
-              <span><strong>STATUS:</strong> LOCAL</span>
-              <span><strong>STACK:</strong> PYTHON &middot; FABRIC &middot; CARL-BOT</span>
-              <span><strong>TAG:</strong> NO PUBLIC REPO</span>
+          <div class="index-panel" id="panel-02" aria-hidden="true">
+            <div class="index-panel-inner">
+              <div class="index-panel-content">
+                <p class="panel-summary">
+                  Minecraft 1.21.11 Fabric setup, Discord regex rules, and daily Python utilities.
+                </p>
+                <div class="panel-meta">
+                  <span><strong>STATUS:</strong> LOCAL</span>
+                  <span><strong>STACK:</strong> PYTHON &middot; FABRIC &middot; CARL-BOT</span>
+                  <span><strong>TAG:</strong> NO PUBLIC REPO</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- 03 -->
-        <div class="index-item">
+        <div class="index-item reveal-item" style="--reveal-delay: 120ms;">
           <button
             type="button"
             class="index-trigger"
@@ -832,13 +1064,17 @@
             </span>
           </button>
 
-          <div class="index-panel" id="panel-03">
-            <p class="panel-summary">
-              Reserved slot for the next public release.
-            </p>
-            <div class="panel-meta">
-              <span><strong>STATUS:</strong> PENDING</span>
-              <span><strong>STACK:</strong> TBD</span>
+          <div class="index-panel" id="panel-03" aria-hidden="true">
+            <div class="index-panel-inner">
+              <div class="index-panel-content">
+                <p class="panel-summary">
+                  Reserved slot for the next public release.
+                </p>
+                <div class="panel-meta">
+                  <span><strong>STATUS:</strong> PENDING</span>
+                  <span><strong>STACK:</strong> TBD</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -848,18 +1084,18 @@
 
     <!-- 4. TOOLS / STACK ROW -->
     <section class="section-anchor" id="tools" aria-labelledby="tools-heading">
-      <div class="sec-head">
+      <div class="sec-head reveal-item">
         <h2 class="sec-title" id="tools-heading">TOOLS / STACK</h2>
         <span class="sec-meta">ENVIRONMENT</span>
       </div>
 
-      <div class="tools-strip" role="list">
-        <span class="tool-cell" role="listitem">HTML/CSS/JS</span>
-        <span class="tool-cell" role="listitem">PYTHON</span>
-        <span class="tool-cell" role="listitem">LINUX MINT</span>
-        <span class="tool-cell" role="listitem">GIT</span>
-        <span class="tool-cell" role="listitem">REDIS</span>
-        <span class="tool-cell" role="listitem">AI-ASSISTED DEV</span>
+      <div class="tools-strip reveal-item" role="list">
+        <span class="tool-cell" role="listitem"><span>HTML/CSS/JS</span></span>
+        <span class="tool-cell" role="listitem"><span>PYTHON</span></span>
+        <span class="tool-cell" role="listitem"><span>LINUX MINT</span></span>
+        <span class="tool-cell" role="listitem"><span>GIT</span></span>
+        <span class="tool-cell" role="listitem"><span>REDIS</span></span>
+        <span class="tool-cell" role="listitem"><span>AI-ASSISTED DEV</span></span>
       </div>
     </section>
 
@@ -867,7 +1103,7 @@
 
   <!-- 5. FOOTER / VISIT LOG -->
   <footer class="footer section-anchor" id="contact">
-    <div class="footer-inner">
+    <div class="footer-inner reveal-item">
       <div class="visit-log" title="Stored persistently in Upstash Redis">
         <span class="visit-marker" aria-hidden="true"></span>
         <span>VISITS LOGGED:</span>
@@ -880,13 +1116,13 @@
           href="https://github.com/h4z1q"
           target="_blank"
           rel="noopener noreferrer"
-        >GITHUB / @H4Z1Q</a>
+        ><span>GITHUB / @H4Z1Q</span></a>
         <button
           type="button"
           class="footer-link"
           data-copy-discord="h4ziqkk"
           aria-label="Copy Discord handle h4ziqkk"
-        >DISCORD / H4ZIQKK <span data-copy-label></span></button>
+        ><span>DISCORD / H4ZIQKK <span data-copy-label></span></span></button>
         <span>HAZIQ // 2026</span>
       </div>
     </div>
@@ -917,7 +1153,38 @@
     })();
 
     /* =========================================================================
-       SWISS INDEX ROW EXPANSION
+       ONE-TIME SCROLL REVEAL (IntersectionObserver)
+       ========================================================================= */
+    (function initScrollReveals() {
+      const revealEls = document.querySelectorAll('.reveal-item');
+      if (!revealEls.length) return;
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: '0px 0px -16px 0px',
+        }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+
+    /* =========================================================================
+       SWISS INDEX ROW SMOOTH ACCORDION (280ms)
        ========================================================================= */
     document.querySelectorAll('.index-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
@@ -926,11 +1193,14 @@
         if (!panel) return;
 
         const isOpen = trigger.getAttribute('aria-expanded') === 'true';
-        trigger.setAttribute('aria-expanded', String(!isOpen));
-        panel.classList.toggle('is-open', !isOpen);
+        const nextOpen = !isOpen;
+
+        trigger.setAttribute('aria-expanded', String(nextOpen));
+        panel.classList.toggle('is-open', nextOpen);
+        panel.setAttribute('aria-hidden', String(!nextOpen));
 
         const cue = trigger.querySelector('.index-tag-col span[aria-hidden="true"]');
-        if (cue) cue.textContent = isOpen ? '+' : '-';
+        if (cue) cue.textContent = nextOpen ? '-' : '+';
       });
     });
 
