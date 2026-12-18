@@ -3,10 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Haziq — Class 9 student, Linux Mint tinkerer, Python builder, volleyball player, and strength training enthusiast." />
+  <meta name="description" content="Haziq — Student and developer building Python tools, Linux setups, and web projects." />
   <meta name="theme-color" content="#f4efe6" />
-  <title>Haziq — Issue 01</title>
+  <title>Haziq — Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4efe6' stroke='%23141413' stroke-width='2'/%3E%3Ctext x='7' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' fill='%23c83728'%3EH%3C/text%3E%3C/svg%3E" />
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-X8ELN6HNH7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 
   <!-- Editorial Typography: Instrument Serif + Inter + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,10 +85,6 @@
       font-family: 'IBM Plex Mono', ui-monospace, monospace;
     }
 
-    .serif {
-      font-family: 'Instrument Serif', Georgia, serif;
-    }
-
     .page {
       width: 100%;
       max-width: 1020px;
@@ -117,7 +120,7 @@
       border-bottom: 1px solid var(--ink);
     }
 
-    .masthead-issue {
+    .masthead-name {
       color: var(--ink);
       font-weight: 500;
       display: inline-flex;
@@ -167,7 +170,7 @@
     .hero-title {
       font-family: 'Instrument Serif', Georgia, serif;
       font-weight: 400;
-      font-size: clamp(2.65rem, 5.8vw, 4.4rem);
+      font-size: clamp(2.65rem, 5.8vw, 4.3rem);
       line-height: 0.98;
       letter-spacing: -0.02em;
       margin: 0 0 22px;
@@ -208,8 +211,7 @@
       padding: 36px 0 34px 32px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
+      justify-content: flex-start;
     }
 
     .aside-header {
@@ -236,7 +238,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 16px;
-      padding: 9px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--rule);
       font-size: 13px;
     }
@@ -272,27 +274,9 @@
       text-decoration-color: var(--accent);
     }
 
-    .aside-note {
-      background-color: var(--paper-tint);
-      border: 1px solid var(--ink);
-      padding: 14px 16px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .aside-note strong {
-      display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      color: var(--accent);
-    }
-
-    /* SECTION HEADS */
+    /* SECTION */
     .section {
-      padding: 32px 0;
+      padding: 34px 0;
       border-bottom: 1px solid var(--ink);
     }
 
@@ -380,155 +364,6 @@
       color: var(--ink-muted);
     }
 
-    /* TWO-COLUMN BROADSHEET SPLIT: 02 & 03 */
-    .split-spread {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .split-col {
-      padding: 32px 0;
-    }
-
-    .split-col--left {
-      padding-right: 32px;
-      border-right: 1px solid var(--rule);
-    }
-
-    .split-col--right {
-      padding-left: 32px;
-    }
-
-    .entry-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid var(--rule);
-    }
-
-    .entry {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--rule);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .entry:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
-    }
-
-    .entry h3 {
-      margin: 0 0 3px;
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .entry p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-
-    .entry-badge {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      padding: 3px 8px;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .culture-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .culture-item {
-      border: 1px solid var(--rule);
-      padding: 15px 16px;
-      background: rgba(255, 255, 255, 0.28);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .culture-item:hover {
-      border-color: var(--ink);
-      background: var(--paper-tint);
-    }
-
-    .culture-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 5px;
-    }
-
-    .culture-item h3 {
-      margin: 0 0 4px;
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .culture-item p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    /* 04 / SOUND & ROTATION */
-    .music-wrap {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-      gap: 24px 36px;
-      align-items: center;
-    }
-
-    .music-quote {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-style: italic;
-      font-size: 24px;
-      line-height: 1.25;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .artist-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .artist-pill {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      padding: 6px 12px;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      background: transparent;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      cursor: default;
-    }
-
-    .artist-pill:hover,
-    .artist-pill--lead {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .artist-pill--lead:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--paper);
-    }
-
     /* FOOTER & PERSISTENT VISIT COUNTER */
     .footer {
       margin-top: auto;
@@ -599,28 +434,11 @@
       .build-item:last-child {
         border-bottom: none;
       }
-      .split-spread {
-        grid-template-columns: 1fr;
-      }
-      .split-col--left {
-        padding-right: 0;
-        border-right: none;
-        border-bottom: 1px solid var(--ink);
-      }
-      .split-col--right {
-        padding-left: 0;
-      }
-      .music-wrap {
-        grid-template-columns: 1fr;
-      }
     }
 
     @media (max-width: 540px) {
       .page {
         padding: 20px 18px 36px;
-      }
-      .culture-grid {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -634,7 +452,7 @@
 <body>
 
   <!-- =======================================================================
-       EDITABLE PORTFOLIO CONTENT (WARM PAPER ZINE)
+       EDITABLE PORTFOLIO CONTENT
        Edit, reorder, or completely replace any HTML below.
        The live visit count is stored externally in Upstash Redis via /api/visits,
        so changing or deleting this file never disturbs your saved count.
@@ -643,11 +461,11 @@
 
     <!-- MASTHEAD -->
     <header class="masthead mono">
-      <span class="masthead-issue">
+      <span class="masthead-name">
         <span class="masthead-dot" aria-hidden="true"></span>
-        ISSUE NO. 01 &bull; HAZIQ
+        HAZIQ &bull; PORTFOLIO
       </span>
-      <span>CLASS 09 &bull; LINUX MINT CINNAMON</span>
+      <span>LINUX &bull; PYTHON &bull; WEB</span>
       <a class="masthead-link" href="https://github.com/h4z1q" target="_blank" rel="noopener noreferrer">
         GITHUB / @H4Z1Q &#8599;
       </a>
@@ -656,58 +474,46 @@
     <!-- HERO SPREAD -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-main">
-        <p class="kicker mono">Student &bull; Tech Tinkerer &bull; Athlete</p>
+        <p class="kicker mono">Student &bull; Developer</p>
         <h1 class="hero-title">
-          Haziq &mdash; <em>tinkering on Linux,</em> spiking on court, lifting heavy.
+          Haziq &mdash; <em>tinkering on Linux,</em> writing Python &amp; building on the web.
         </h1>
         <p class="hero-lede">
-          Class 9 student running Linux Mint Cinnamon by day, writing lightweight Python utilities, configuring Fabric modpacks, playing 3rd spiker on the volleyball court, and chasing progressive overload in the gym.
+          Class 9 student running Linux Mint Cinnamon as a daily driver, building lightweight Python scripts, Discord automation tools, and clean web projects.
         </p>
-        <div class="hero-tags" aria-label="Highlights">
-          <span class="tag">Class 9</span>
+        <div class="hero-tags" aria-label="Core Focus">
           <span class="tag">Linux Mint</span>
           <span class="tag">Python</span>
-          <span class="tag">Volleyball</span>
-          <span class="tag">Hypertrophy</span>
+          <span class="tag">Discord Automation</span>
+          <span class="tag">Fabric Modding</span>
         </div>
       </div>
 
-      <aside class="hero-aside" aria-label="Quick Specifications">
-        <div>
-          <div class="aside-header mono">
-            <span>Spec Sheet</span>
-            <span>Ed. 2026</span>
-          </div>
-          <ul class="spec-list">
-            <li class="spec-row">
-              <span class="spec-key">Daily OS</span>
-              <span class="spec-val">Linux Mint Cinnamon</span>
-            </li>
-            <li class="spec-row">
-              <span class="spec-key">Court Role</span>
-              <span class="spec-val">3rd Spiker / Backrow</span>
-            </li>
-            <li class="spec-row">
-              <span class="spec-key">Breath Hold</span>
-              <span class="spec-val">80s Static PR</span>
-            </li>
-            <li class="spec-row">
-              <span class="spec-key">Camera</span>
-              <span class="spec-val">Galaxy M53 Pro Mode</span>
-            </li>
-            <li class="spec-row">
-              <span class="spec-key">Code</span>
-              <span class="spec-val">
-                <a href="https://github.com/h4z1q" target="_blank" rel="noopener noreferrer">@h4z1q &#8599;</a>
-              </span>
-            </li>
-          </ul>
+      <aside class="hero-aside" aria-label="Profile Details">
+        <div class="aside-header mono">
+          <span>Profile</span>
+          <span>2026</span>
         </div>
-
-        <div class="aside-note">
-          <strong>Motto</strong>
-          Code. Spike. Lift. Keep the setup lean, the lifts progressive, and the backrow attacks fast.
-        </div>
+        <ul class="spec-list">
+          <li class="spec-row">
+            <span class="spec-key">Grade</span>
+            <span class="spec-val">Class 9</span>
+          </li>
+          <li class="spec-row">
+            <span class="spec-key">Environment</span>
+            <span class="spec-val">Linux Mint (Cinnamon)</span>
+          </li>
+          <li class="spec-row">
+            <span class="spec-key">Focus</span>
+            <span class="spec-val">Python, Automation &amp; Web</span>
+          </li>
+          <li class="spec-row">
+            <span class="spec-key">GitHub</span>
+            <span class="spec-val">
+              <a href="https://github.com/h4z1q" target="_blank" rel="noopener noreferrer">@h4z1q &#8599;</a>
+            </span>
+          </li>
+        </ul>
       </aside>
     </section>
 
@@ -724,144 +530,46 @@
       <div class="builds-grid">
         <article class="build-item">
           <div class="build-meta">
-            <span>A.01</span>
-            <span>DESKTOP</span>
+            <span>01</span>
+            <span>LINUX</span>
           </div>
           <h3>Linux Mint (Cinnamon)</h3>
-          <p>Daily driver setup tuned for fast terminal workflows, keyboard tinkering, and clean desktop aesthetics.</p>
+          <p>Daily driver environment configured for fast terminal workflows, scripting, and development.</p>
         </article>
 
         <article class="build-item">
           <div class="build-meta">
-            <span>A.02</span>
-            <span>SCRIPTING</span>
+            <span>02</span>
+            <span>PYTHON</span>
           </div>
-          <h3>Python Apps</h3>
-          <p>Building lightweight scripts, CLI utilities, and custom tools to automate everyday tasks.</p>
+          <h3>Python Utilities</h3>
+          <p>Building lightweight scripts, CLI helpers, and custom tools to automate everyday tasks.</p>
         </article>
 
         <article class="build-item">
           <div class="build-meta">
-            <span>A.03</span>
+            <span>03</span>
             <span>AUTOMATION</span>
           </div>
           <h3>Discord Bots &amp; Webhooks</h3>
-          <p>Server automation, moderation flows, and webhook pipelines wired with Carl-bot &amp; YAGPDB.</p>
+          <p>Server automation, moderation workflows, and webhook pipelines using Carl-bot &amp; YAGPDB.</p>
         </article>
 
         <article class="build-item">
           <div class="build-meta">
-            <span>A.04</span>
+            <span>04</span>
             <span>MODDING</span>
           </div>
           <h3>Minecraft Fabric Modding</h3>
-          <p>Configuring performance-focused Fabric modpacks and experimenting with client-side tweaks.</p>
+          <p>Configuring performance-oriented Fabric modpacks and experimenting with client tweaks.</p>
         </article>
-      </div>
-    </section>
-
-    <!-- 02 / COURT & IRON  +  03 / OFF THE CLOCK -->
-    <div class="split-spread">
-      <section class="split-col split-col--left" aria-labelledby="sec-athletics">
-        <div class="section-head">
-          <h2 class="section-title" id="sec-athletics">
-            <span class="section-num">02 /</span>
-            <span class="section-name">Court &amp; Iron</span>
-          </h2>
-          <span class="section-sub">Training</span>
-        </div>
-
-        <ul class="entry-list">
-          <li class="entry">
-            <div>
-              <h3>Strength &amp; Hypertrophy</h3>
-              <p>Focused on back, shoulders, and triceps with consistent progressive overload.</p>
-            </div>
-          </li>
-          <li class="entry">
-            <div>
-              <h3>Volleyball</h3>
-              <p>3rd spiker specializing in quick timing and surprise backrow attacks.</p>
-            </div>
-          </li>
-          <li class="entry">
-            <div>
-              <h3>Breath-Holding</h3>
-              <p>Static apnea practice and CO<sub>2</sub> tolerance.</p>
-            </div>
-            <span class="entry-badge">80s PR</span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="split-col split-col--right" aria-labelledby="sec-culture">
-        <div class="section-head">
-          <h2 class="section-title" id="sec-culture">
-            <span class="section-num">03 /</span>
-            <span class="section-name">Off the Clock</span>
-          </h2>
-          <span class="section-sub">Interests</span>
-        </div>
-
-        <div class="culture-grid">
-          <article class="culture-item">
-            <div class="culture-label">Motorsport</div>
-            <h3>Formula 1</h3>
-            <p>Pit-stop strategy analysis &amp; race weekends.</p>
-          </article>
-
-          <article class="culture-item">
-            <div class="culture-label">Optics</div>
-            <h3>Mobile Photography</h3>
-            <p>Samsung Galaxy M53 Pro Mode shots.</p>
-          </article>
-
-          <article class="culture-item">
-            <div class="culture-label">Series</div>
-            <h3>Anime &amp; Manga</h3>
-            <p>JoJo's, Blue Lock &amp; Jujutsu Kaisen.</p>
-          </article>
-
-          <article class="culture-item">
-            <div class="culture-label">Linux Gaming</div>
-            <h3>Roblox on Linux</h3>
-            <p>Running smoothly on Mint via Sober.</p>
-          </article>
-        </div>
-      </section>
-    </div>
-
-    <!-- 04 / SOUND & ROTATION -->
-    <section class="section" aria-labelledby="sec-music">
-      <div class="section-head">
-        <h2 class="section-title" id="sec-music">
-          <span class="section-num">04 /</span>
-          <span class="section-name">Sound &amp; Rotation</span>
-        </h2>
-        <span class="section-sub">Spotify &bull; Spicetify</span>
-      </div>
-
-      <div class="music-wrap">
-        <p class="music-quote">
-          &ldquo;Custom-themed Spicetify playlists rotating between dreamy indie, alt-rock, and heavy gym metal.&rdquo;
-        </p>
-
-        <div class="artist-list" aria-label="Favorite Artists">
-          <span class="artist-pill artist-pill--lead">The Marías</span>
-          <span class="artist-pill">TV Girl</span>
-          <span class="artist-pill">Radiohead</span>
-          <span class="artist-pill">Good Kid</span>
-          <span class="artist-pill">Slipknot</span>
-          <span class="artist-pill">Avenged Sevenfold</span>
-          <span class="artist-pill">AC/DC</span>
-        </div>
       </div>
     </section>
 
     <!-- FOOTER WITH PERSISTENT VISIT COUNTER -->
     <footer class="footer">
       <span class="mono">
-        &copy; <span id="year"></span> HAZIQ &bull; SET IN PAPER &amp; INK
+        &copy; <span id="year"></span> HAZIQ
       </span>
 
       <div
