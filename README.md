@@ -1,6 +1,6 @@
 # Haziq — Portfolio
 
-A dark obsidian bento portfolio hosted on Vercel with an independent, persistent visit counter backed by Upstash Redis.
+A warm paper zine & editorial print portfolio hosted on Vercel with an independent, persistent visit counter backed by Upstash Redis.
 
 ## Project Structure
 
