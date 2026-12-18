@@ -1,6 +1,6 @@
 # Haziq — Portfolio
 
-An ultra-clean Swiss Editorial / Asymmetric Typography portfolio hosted on Vercel with an independent, persistent visit counter backed by Upstash Redis.
+A dark nocturnal Japanese-inspired interactive parallax portfolio hosted on Vercel with an independent, persistent visit counter backed by Upstash Redis.
 
 ## Project Structure
 
