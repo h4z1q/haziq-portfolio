@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Haziq — Class 9 student, Linux Mint tinkerer, Python builder, volleyball player, and strength training enthusiast." />
+  <meta name="theme-color" content="#09090b" />
+  <title>Haziq — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b' stroke='%2310b981' stroke-width='2'/%3E%3Cpath d='M9 11l5 5-5 5M16 21h7' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090b',
+              900: '#101013',
+              800: '#18181c',
+              700: '#27272e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(16, 185, 129, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 88%, rgba(99, 102, 241, 0.08), transparent 36%);
+    }
+    .bento-card {
+      background-color: rgba(16, 16, 19, 0.85);
+      border: 1px solid #27272e;
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .bento-card:hover {
+      border-color: #3f3f46;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -12px rgba(16, 185, 129, 0.14), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+    }
+    @keyframes eq-bar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eq-bar 1.1s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bento-card, .eq-bar {
+        transition: none;
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- =======================================================================
+       EDITABLE PORTFOLIO CONTENT
+       You can freely edit, reorder, or even delete and rewrite all HTML below.
+       The visit count is stored externally in Upstash Redis via /api/visits,
+       so changing or replacing this file will never reset your saved count.
+       ======================================================================= -->
+  <main class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+
+    <!-- Bento Grid Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+
+      <!-- 1. HERO / ABOUT CARD -->
+      <section class="bento-card md:col-span-8 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Online &amp; tinkering
+            </div>
+
+            <a
+              href="https://github.com/h4z1q"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 hover:border-zinc-600 text-zinc-300 hover:text-white text-xs font-mono transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              @h4z1q
+            </a>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-3">
+            Haziq
+          </h1>
+
+          <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Class 9 student, <span class="text-white font-medium">tech tinkerer</span>, <span class="text-white font-medium">volleyball player</span>, and <span class="text-emerald-300 font-medium">strength training</span> enthusiast.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 font-mono">Class 9</span>
+          <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 font-mono">Linux Mint</span>
+          <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 font-mono">Python</span>
+          <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 font-mono">Volleyball</span>
+          <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 font-mono">Hypertrophy</span>
+        </div>
+      </section>
+
+      <!-- QUICK STATUS / STATS CARD -->
+      <aside class="bento-card md:col-span-4 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Daily OS</span>
+            <span class="text-xs font-mono text-zinc-500">v3.1</span>
+          </div>
+          <h2 class="text-xl font-semibold text-white mb-2">Code. Spike. Lift.</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Running Linux Mint Cinnamon by day, hitting backrow attacks on the court, and chasing progressive overload in the gym.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-zinc-800/80 grid grid-cols-2 gap-3 text-center">
+          <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3">
+            <p class="text-xs text-zinc-500 font-mono">Distro</p>
+            <p class="text-sm font-medium text-emerald-400 mt-1">Linux Mint</p>
+          </div>
+          <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3">
+            <p class="text-xs text-zinc-500 font-mono">Breath Hold</p>
+            <p class="text-sm font-medium text-indigo-300 mt-1">80s PR</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 2. TECH & CODING CARD -->
+      <section class="bento-card md:col-span-7 rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-lg font-semibold text-white">Tech &amp; Coding</h2>
+              <p class="text-xs text-zinc-500 font-mono">~/builds</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono text-zinc-500">4 focus areas</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-4 hover:border-zinc-700 transition">
+            <h3 class="text-sm font-semibold text-white mb-1">Linux Mint (Cinnamon)</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Daily driver setup tuned for fast workflows, terminal tinkering, and clean desktop aesthetics.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-4 hover:border-zinc-700 transition">
+            <h3 class="text-sm font-semibold text-white mb-1">Python Apps</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Building lightweight scripts, utilities, and custom tools to automate everyday tasks.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-4 hover:border-zinc-700 transition">
+            <h3 class="text-sm font-semibold text-white mb-1">Discord Bots &amp; Webhooks</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Server automation, moderation, and webhook pipelines with Carl-bot &amp; YAGPDB.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-4 hover:border-zinc-700 transition">
+            <h3 class="text-sm font-semibold text-white mb-1">Minecraft Fabric Modding</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Configuring performance-focused Fabric modpacks and experimenting with client tweaks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ATHLETICS & FITNESS CARD -->
+      <section class="bento-card md:col-span-5 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-300">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-lg font-semibold text-white">Athletics &amp; Fitness</h2>
+              <p class="text-xs text-zinc-500 font-mono">Training &amp; Court</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-3.5">
+              <h3 class="text-sm font-semibold text-white">Strength &amp; Hypertrophy</h3>
+              <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">
+                Focused on back, shoulders, and triceps with consistent progressive overload.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-3.5">
+              <h3 class="text-sm font-semibold text-white">Volleyball</h3>
+              <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">
+                3rd spiker specializing in quick timing and surprise backrow attacks.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-3.5 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-semibold text-white">Breath-Holding</h3>
+                <p class="text-xs text-zinc-400 mt-0.5">Static apnea practice</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono">80s holds</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. INTERESTS & CULTURE CARD -->
+      <section class="bento-card md:col-span-6 rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-semibold text-white">Interests &amp; Culture</h2>
+            <p class="text-xs text-zinc-500 font-mono">Off the clock</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-3.5 hover:border-zinc-700 transition">
+            <p class="text-sm font-medium text-white">Formula 1</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Pit-stop strategy analysis &amp; race weekends</p>
+          </div>
+          <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-3.5 hover:border-zinc-700 transition">
+            <p class="text-sm font-medium text-white">Mobile Photography</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Samsung Galaxy M53 Pro Mode</p>
+          </div>
+          <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-3.5 hover:border-zinc-700 transition">
+            <p class="text-sm font-medium text-white">Anime &amp; Manga</p>
+            <p class="text-xs text-zinc-400 mt-0.5">JoJo's, Blue Lock &amp; Jujutsu Kaisen</p>
+          </div>
+          <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-3.5 hover:border-zinc-700 transition">
+            <p class="text-sm font-medium text-white">Roblox on Linux</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Running smoothly via Sober</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MUSIC & AESTHETIC CARD -->
+      <section class="bento-card md:col-span-6 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-lg font-semibold text-white">Music &amp; Aesthetic</h2>
+                <p class="text-xs text-zinc-500 font-mono">Spotify &bull; Spicetify</p>
+              </div>
+            </div>
+
+            <!-- Animated equalizer bars -->
+            <div class="flex items-end gap-1 h-5" aria-hidden="true">
+              <span class="eq-bar w-1 h-4 bg-rose-400/75 rounded-full"></span>
+              <span class="eq-bar w-1 h-5 bg-rose-400 rounded-full" style="animation-delay: 160ms"></span>
+              <span class="eq-bar w-1 h-3.5 bg-rose-400/80 rounded-full" style="animation-delay: 320ms"></span>
+              <span class="eq-bar w-1 h-5 bg-rose-400/65 rounded-full" style="animation-delay: 480ms"></span>
+            </div>
+          </div>
+
+          <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+            Custom-themed Spicetify playlists rotating between dreamy indie, alt-rock, and heavy gym metal.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs text-rose-200 font-medium">The Marías</span>
+          <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-medium">TV Girl</span>
+          <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-medium">Radiohead</span>
+          <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-medium">Good Kid</span>
+          <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-medium">Slipknot</span>
+          <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-medium">Avenged Sevenfold</span>
+          <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-medium">AC/DC</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER WITH PERSISTENT VISIT COUNTER -->
+  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-4">
+    <div class="rounded-2xl bg-obsidian-900/80 border border-obsidian-700 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-zinc-500 font-mono">
+        &copy; <span id="year"></span> Haziq. Built with minimal code &amp; dark obsidian.
+      </p>
+
+      <!-- Live Persistent Visit Counter Badge -->
+      <div
+        class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-mono"
+        title="Stored persistently in Upstash Redis independent of frontend code"
+      >
+        <span class="w-2 h-2 rounded-full bg-zinc-500" id="counter-dot"></span>
+        <span class="text-zinc-400">Total Visits:</span>
+        <span id="visit-count" class="text-white font-semibold tabular-nums">Loading...</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (async function trackVisit() {
+      const visitCountEl = document.getElementById('visit-count');
+      const counterDotEl = document.getElementById('counter-dot');
+
+      const setDot = (colorClass) => {
+        counterDotEl.classList.remove('bg-zinc-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500');
+        counterDotEl.classList.add(colorClass);
+      };
+
+      try {
+        const res = await fetch('/api/visits', {
+          method: 'POST',
+          cache: 'no-store',
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        if (typeof data.visits !== 'number') throw new Error('Invalid counter payload');
+
+        visitCountEl.textContent = data.visits.toLocaleString();
+        setDot('bg-emerald-500');
+      } catch (err) {
+        console.error('Failed to update visit counter:', err);
+        visitCountEl.textContent = 'Unavailable';
+        setDot('bg-amber-500');
+      }
+    })();
+  </script>
+</body>
+</html>
