@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="HAZIQ — SYSTEMS, SCRIPTS & EXPERIMENTS." />
-  <meta name="theme-color" content="#EFECE6" />
-  <title>HAZIQ — 2026</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EFECE6'/%3E%3Crect x='2' y='2' width='28' height='28' fill='%23C82323'/%3E%3Cpath d='M9 8h3v6.5h8V8h3v16h-3v-6.5h-8V24H9V8z' fill='%23111111'/%3E%3C/svg%3E" />
+  <meta name="description" content="Haziq — Systems, scripts & web builds." />
+  <meta name="theme-color" content="#FAFAFA" />
+  <title>Haziq</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAFAFA'/%3E%3Cpath d='M9 7h3v7.5h8V7h3v18h-3v-7.5h-8V25H9V7z' fill='%230E0E0E'/%3E%3Crect x='23' y='21' width='4' height='4' fill='%23D92626'/%3E%3C/svg%3E" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X8ELN6HNH7"></script>
@@ -17,32 +17,28 @@
     gtag('config', 'G-X8ELN6HNH7');
   </script>
 
-  <!-- Flag JS availability immediately for progressive scroll-reveal enhancement -->
-  <script>
-    document.documentElement.classList.add('has-js');
-  </script>
-
-  <!-- Architectural Display + Swiss Monospace -->
+  <!-- Neo-Grotesque Display + Swiss Monospace -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       ARCHITECTURAL BRUTALISM / SWISS EDITORIAL PRINT
-       Strict 3-color system: Paper (#EFECE6), Matte Red (#C82323), Ink (#111111)
-       0px border-radius everywhere. 1px solid hairline structure. Zero shadows.
+       SWISS EDITORIAL / ASYMMETRIC TYPOGRAPHY
+       Pure light canvas (#FAFAFA), deep ink (#0E0E0E), 1px hairlines (#E5E5E5),
+       and #D92626 red reserved strictly for hover/active indicators.
+       Zero boxes, zero cards, zero rounded corners, zero shadows.
        ========================================================================= */
     :root {
-      --paper: #EFECE6;
-      --paper-alt: #E6E2DA;
-      --red: #C82323;
-      --ink: #111111;
-      --ink-sub: #44423D;
-      --rule: 1px solid #111111;
-      --font-display: 'Bebas Neue', Impact, sans-serif;
+      --canvas: #FAFAFA;
+      --ink: #0E0E0E;
+      --ink-muted: #6B6B6B;
+      --hairline: #E5E5E5;
+      --accent: #D92626;
+      --axis: 35%;
+      --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-      --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -51,8 +47,10 @@
     }
 
     html {
-      background-color: var(--paper);
+      background-color: var(--canvas);
       color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
@@ -60,33 +58,17 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.55;
+      background-color: var(--canvas);
       color: var(--ink);
-      background-color: var(--paper);
-      /* Subtle fine-linen weave texture */
-      background-image:
-        repeating-linear-gradient(
-          0deg,
-          rgba(17, 17, 17, 0.028) 0px,
-          rgba(17, 17, 17, 0.028) 1px,
-          transparent 1px,
-          transparent 3px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          rgba(17, 17, 17, 0.024) 0px,
-          rgba(17, 17, 17, 0.024) 1px,
-          transparent 1px,
-          transparent 3px
-        );
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
     ::selection {
-      background-color: var(--red);
-      color: var(--paper);
+      background-color: var(--ink);
+      color: var(--canvas);
     }
 
     a {
@@ -96,659 +78,419 @@
 
     button {
       font-family: inherit;
+      font-size: inherit;
+      color: inherit;
       background: none;
       border: none;
-      color: inherit;
       padding: 0;
       cursor: pointer;
     }
 
     :focus-visible {
-      outline: 2px solid var(--red);
-      outline-offset: 2px;
+      outline: 1px solid var(--accent);
+      outline-offset: 4px;
     }
 
     /* =========================================================================
-       1. TOP HAIRLINE BAR (STICKY, ULTRA-SLIM)
+       1. MINIMAL CORNER BAR
        ========================================================================= */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
+    .corner-bar {
       width: 100%;
-      background-color: var(--paper);
-      border-bottom: var(--rule);
-    }
-
-    .topbar-inner {
-      max-width: 1120px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 12px 32px;
+      padding: 28px 40px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-weight: 500;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
     }
 
-    .brand-mark {
-      display: inline-flex;
+    .corner-nav {
+      display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--ink);
+      color: var(--ink-muted);
     }
 
-    .brand-square {
-      width: 8px;
-      height: 8px;
-      background-color: var(--red);
+    .nav-sep {
+      color: var(--hairline);
+      user-select: none;
+    }
+
+    .inline-link {
+      position: relative;
       display: inline-block;
-    }
-
-    .topbar-nav {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .topbar-link {
-      position: relative;
-      overflow: hidden;
-      padding: 3px 7px;
-      display: inline-block;
-    }
-
-    .topbar-link > span {
-      position: relative;
-      z-index: 1;
-    }
-
-    .topbar-link::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-color: var(--ink);
-      transform: scaleX(0);
-      transform-origin: left center;
-      z-index: 0;
-    }
-
-    .topbar-link:hover,
-    .topbar-link:focus-visible {
-      color: var(--paper);
-    }
-
-    .topbar-link:hover::before,
-    .topbar-link:focus-visible::before {
-      transform: scaleX(1);
-    }
-
-    /* =========================================================================
-       CANVAS CONTAINER & GENEROUS POSTER MARGINS
-       ========================================================================= */
-    .canvas {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 56px 32px 72px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 68px;
-    }
-
-    .section-anchor {
-      scroll-margin-top: 64px;
-    }
-
-    /* =========================================================================
-       2. HERO POSTER BLOCK (ASYMMETRIC ARCHITECTURAL GRID)
-       ========================================================================= */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 260px;
-      gap: 0;
-      align-items: stretch;
-    }
-
-    .poster-mask {
-      overflow: hidden;
-      border: var(--rule);
-      background-color: var(--paper);
-    }
-
-    .poster-block {
-      background-color: var(--red);
       color: var(--ink);
-      padding: 44px 44px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 320px;
-      height: 100%;
-      position: relative;
+      padding-bottom: 2px;
     }
 
-    .poster-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 32px;
-    }
-
-    .title-mask {
-      overflow: hidden;
-    }
-
-    .poster-title {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(5rem, 13.5vw, 9.6rem);
-      line-height: 0.88;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .sub-mask {
-      overflow: hidden;
-      margin-top: 18px;
-    }
-
-    .poster-sub {
-      margin: 0;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    /* Architectural Side Column + Contact Grid Edge */
-    .hero-rail {
-      border-top: var(--rule);
-      border-right: var(--rule);
-      border-bottom: var(--rule);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-color: var(--paper);
-    }
-
-    .rail-structure {
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-bottom: var(--rule);
-    }
-
-    .rail-code {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-sub);
-    }
-
-    .arch-glyph {
-      width: 100%;
-      height: 116px;
-      border: var(--rule);
-      position: relative;
-      background-color: var(--paper);
-      margin-top: 16px;
-    }
-
-    .arch-glyph::before {
+    .inline-link::after {
       content: "";
       position: absolute;
       left: 0;
-      right: 28%;
-      top: 0;
-      bottom: 42%;
-      border-right: var(--rule);
-      border-bottom: var(--rule);
-      background-color: var(--ink);
-    }
-
-    .arch-glyph::after {
-      content: "";
-      position: absolute;
-      left: 38%;
       right: 0;
-      top: 58%;
       bottom: 0;
-      border-top: var(--rule);
-      border-left: var(--rule);
-      background-color: var(--red);
-    }
-
-    .contact-stack {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .flat-btn {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      width: 100%;
-      padding: 13px 18px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-      background-color: var(--paper);
-      border-top: var(--rule);
-      text-align: left;
-    }
-
-    .flat-btn:first-child {
-      border-top: none;
-    }
-
-    .flat-btn > span {
-      position: relative;
-      z-index: 1;
-    }
-
-    .flat-btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-color: var(--ink);
+      height: 1px;
+      background-color: var(--accent);
       transform: scaleX(0);
       transform-origin: left center;
-      z-index: 0;
     }
 
-    .flat-btn:hover,
-    .flat-btn:focus-visible {
-      color: var(--paper);
+    .inline-link:hover,
+    .inline-link:focus-visible {
+      color: var(--accent);
     }
 
-    .flat-btn:hover::before,
-    .flat-btn:focus-visible::before {
+    .inline-link:hover::after,
+    .inline-link:focus-visible::after {
       transform: scaleX(1);
     }
 
-    .copy-feedback {
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: var(--red);
+    /* =========================================================================
+       MAIN SWISS CONTAINER WITH SINGLE 35% VERTICAL HAIRLINE AXIS
+       ========================================================================= */
+    .page-grid {
+      position: relative;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 40px 96px;
+      flex: 1;
     }
 
-    .flat-btn:hover .copy-feedback,
-    .flat-btn:focus-visible .copy-feedback {
-      color: var(--paper);
+    /* Single crisp 1px vertical hairline running down the 35% mark on desktop */
+    .vertical-axis {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(40px + (100% - 80px) * 0.35);
+      width: 1px;
+      background-color: var(--hairline);
+      pointer-events: none;
+      z-index: 0;
     }
 
     /* =========================================================================
-       SECTION HEADER (SWISS EDITORIAL)
+       2. HERO (MASSIVE STAGGERED TYPOGRAPHY ACROSS / BESIDE THE 35% AXIS)
        ========================================================================= */
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 96px 0 112px;
     }
 
-    .sec-title {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(2.1rem, 4.4vw, 3rem);
-      line-height: 0.9;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+    .hero-headline {
       margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.9rem, 6.8vw, 6.3rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
       color: var(--ink);
     }
 
-    .sec-meta {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-sub);
-    }
-
-    /* =========================================================================
-       3. SELECTED WORK / CASE INDEX (ARCHITECTURAL INDEX TABLE)
-       ========================================================================= */
-    .index-table {
-      border-top: var(--rule);
-      width: 100%;
-    }
-
-    .index-item {
-      border-bottom: var(--rule);
-    }
-
-    .index-trigger {
-      position: relative;
+    .line-mask {
+      display: block;
       overflow: hidden;
-      width: 100%;
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) 110px minmax(0, 1.15fr) 160px;
+    }
+
+    .line-text {
+      display: block;
+    }
+
+    /* Staggered horizontal alignment across & beside the 35% vertical axis */
+    .line-1 {
+      margin-left: 20%;
+    }
+
+    .line-2 {
+      margin-left: var(--axis);
+      padding-left: 28px;
+    }
+
+    .line-3 {
+      margin-left: 42%;
+    }
+
+    .hero-contact {
+      margin-top: 44px;
+      margin-left: var(--axis);
+      padding-left: 28px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px 20px;
-      padding: 18px 12px;
-      text-align: left;
-      background-color: transparent;
-      color: var(--ink);
+      gap: 24px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      scroll-margin-top: 48px;
     }
 
-    .index-trigger > * {
+    .contact-item {
       position: relative;
-      z-index: 1;
-    }
-
-    .index-trigger::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-color: var(--ink);
-      transform: scaleX(0);
-      transform-origin: left center;
-      z-index: 0;
-    }
-
-    .index-trigger:hover,
-    .index-trigger:focus-visible,
-    .index-trigger[aria-expanded="true"] {
-      color: var(--paper);
-    }
-
-    .index-trigger:hover::before,
-    .index-trigger:focus-visible::before,
-    .index-trigger[aria-expanded="true"]::before {
-      transform: scaleX(1);
-    }
-
-    .index-name {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .index-status {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink);
     }
 
-    .status-accent {
-      color: var(--red);
+    .contact-item::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
     }
 
-    .index-trigger:hover .status-accent,
-    .index-trigger:focus-visible .status-accent,
-    .index-trigger[aria-expanded="true"] .status-accent {
-      color: var(--paper);
+    .contact-item:hover,
+    .contact-item:focus-visible {
+      color: var(--accent);
     }
 
-    .index-stack {
+    .contact-item:hover::after,
+    .contact-item:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .copy-state {
+      color: var(--ink-muted);
       font-size: 11px;
-      letter-spacing: 0.06em;
+    }
+
+    .contact-item.is-copied .copy-state {
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       3. WORK INDEX (CLEAN 1PX HORIZONTAL HAIRLINES, ALIGNED TO AXIS)
+       ========================================================================= */
+    .band {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 35% 65%;
+      align-items: start;
+      padding-top: 48px;
+      scroll-margin-top: 32px;
+    }
+
+    .band--work {
+      padding-top: 24px;
+      padding-bottom: 92px;
+    }
+
+    .band-label {
+      padding-right: 28px;
+      padding-top: 18px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--ink-sub);
+      color: var(--ink-muted);
     }
 
-    .index-trigger:hover .index-stack,
-    .index-trigger:focus-visible .index-stack,
-    .index-trigger[aria-expanded="true"] .index-stack {
-      color: var(--paper);
+    .band-content {
+      padding-left: 28px;
     }
 
-    .index-tag-col {
+    .work-list {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .work-row {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .work-trigger {
+      position: relative;
+      width: 100%;
+      padding: 20px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: baseline;
+      gap: 10px 24px;
+      text-align: left;
+    }
+
+    .work-trigger::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    .work-trigger:hover::after,
+    .work-trigger:focus-visible::after,
+    .work-trigger[aria-expanded="true"]::after {
+      transform: scaleX(1);
+    }
+
+    .work-main {
       display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
     }
 
-    .row-tag {
-      border: 1px solid currentColor;
-      padding: 2px 7px;
-      font-size: 10px;
-      letter-spacing: 0.08em;
+    .work-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .work-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .work-stack {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .work-status {
+      font-size: 11px;
+      color: var(--ink-muted);
       white-space: nowrap;
     }
 
-    /* Accordion Inline Panel (CSS Grid 0fr -> 1fr smooth height/opacity) */
-    .index-panel {
+    .work-cue {
+      font-size: 12px;
+      color: var(--ink-muted);
+      width: 14px;
+      text-align: right;
+    }
+
+    .work-trigger:hover .work-num,
+    .work-trigger:hover .work-cue,
+    .work-trigger:focus-visible .work-num,
+    .work-trigger:focus-visible .work-cue,
+    .work-trigger[aria-expanded="true"] .work-num,
+    .work-trigger[aria-expanded="true"] .work-cue {
+      color: var(--accent);
+    }
+
+    .work-panel {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      border-top: 0 solid transparent;
-      background-color: var(--paper-alt);
     }
 
-    .index-panel.is-open {
+    .work-panel.is-open {
       grid-template-rows: 1fr;
       opacity: 1;
-      border-top: var(--rule);
     }
 
-    .index-panel-inner {
+    .work-panel-inner {
       overflow: hidden;
       min-height: 0;
     }
 
-    .index-panel-content {
-      padding: 20px 24px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-      gap: 18px 32px;
-      align-items: start;
-    }
-
-    .panel-summary {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--ink);
-    }
-
-    .panel-meta {
+    .work-panel-body {
+      padding: 0 0 20px;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-sub);
-      border-left: var(--rule);
-      padding-left: 20px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      color: var(--ink-muted);
+      font-size: 12px;
+      line-height: 1.6;
     }
 
-    .panel-meta strong {
+    .work-desc {
+      margin: 0;
       color: var(--ink);
-      font-weight: 600;
+      max-width: 58ch;
     }
 
     /* =========================================================================
-       4. TOOLS / STACK ROW (FLAT 1PX-RULED STRIP)
+       4. TOOLS (ONE QUIET, UNBOXED MONO LINE)
        ========================================================================= */
-    .tools-strip {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      border: var(--rule);
-      background-color: var(--paper);
+    .band--tools {
+      padding-top: 0;
+      padding-bottom: 32px;
     }
 
-    .tool-cell {
-      position: relative;
-      overflow: hidden;
-      padding: 15px 12px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .band--tools .band-label {
+      padding-top: 2px;
+    }
+
+    .tools-line {
+      margin: 0;
+      font-size: 12px;
       color: var(--ink);
-      border-right: var(--rule);
-    }
-
-    .tool-cell > span {
-      position: relative;
-      z-index: 1;
-    }
-
-    .tool-cell::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-color: var(--ink);
-      transform: scaleX(0);
-      transform-origin: left center;
-      z-index: 0;
-    }
-
-    .tool-cell:last-child {
-      border-right: none;
-    }
-
-    .tool-cell:hover {
-      color: var(--paper);
-    }
-
-    .tool-cell:hover::before {
-      transform: scaleX(1);
+      line-height: 1.8;
     }
 
     /* =========================================================================
-       5. FOOTER / VISIT LOG
+       5. FOOTER (MINIMAL TOP HAIRLINE)
        ========================================================================= */
-    .footer {
+    .site-footer {
       width: 100%;
-      border-top: var(--rule);
-      background-color: var(--paper);
-      margin-top: auto;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 40px 36px;
     }
 
     .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 32px 28px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px 24px;
+      gap: 12px 24px;
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: var(--ink-muted);
     }
 
-    .visit-log {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+    .visits-readout {
       color: var(--ink);
-    }
-
-    .visit-marker {
-      width: 8px;
-      height: 8px;
-      background-color: var(--red);
-      display: inline-block;
-    }
-
-    #visit-count {
       font-variant-numeric: tabular-nums;
-      color: var(--ink);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-link {
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--ink);
-      padding: 2px 5px;
-      display: inline-block;
-    }
-
-    .footer-link > span {
-      position: relative;
-      z-index: 1;
-    }
-
-    .footer-link::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-color: var(--ink);
-      transform: scaleX(0);
-      transform-origin: left center;
-      z-index: 0;
-    }
-
-    .footer-link:hover,
-    .footer-link:focus-visible {
-      color: var(--paper);
-    }
-
-    .footer-link:hover::before,
-    .footer-link:focus-visible::before {
-      transform: scaleX(1);
     }
 
     /* =========================================================================
-       SWISS / EDITORIAL MOTION SYSTEM (RESPECTS prefers-reduced-motion)
-       Single custom easing: cubic-bezier(0.22, 1, 0.36, 1)
+       EDITORIAL MOTION (cubic-bezier(0.22, 1, 0.36, 1) + reduced-motion safe)
        ========================================================================= */
     @media (prefers-reduced-motion: no-preference) {
       html {
         scroll-behavior: smooth;
       }
 
-      /* Hero masked entrance (600ms, staggered by 80ms) */
-      @keyframes mask-reveal-up {
+      @keyframes editorial-mask-rise {
         from {
-          transform: translateY(104%);
+          transform: translateY(105%);
         }
         to {
           transform: translateY(0);
         }
       }
 
-      @keyframes rail-reveal-up {
+      @keyframes editorial-fade-rise {
         from {
           opacity: 0;
-          transform: translateY(12px);
+          transform: translateY(10px);
         }
         to {
           opacity: 1;
@@ -756,375 +498,270 @@
         }
       }
 
-      .poster-block {
-        animation: mask-reveal-up 600ms var(--ease-swiss) 0ms both;
+      .line-1 {
+        animation: editorial-mask-rise 680ms var(--ease-editorial) 0ms both;
       }
 
-      .poster-title {
-        animation: mask-reveal-up 600ms var(--ease-swiss) 80ms both;
+      .line-2 {
+        animation: editorial-mask-rise 680ms var(--ease-editorial) 90ms both;
       }
 
-      .poster-sub {
-        animation: mask-reveal-up 600ms var(--ease-swiss) 160ms both;
+      .line-3 {
+        animation: editorial-mask-rise 680ms var(--ease-editorial) 180ms both;
       }
 
-      .hero-rail {
-        animation: rail-reveal-up 600ms var(--ease-swiss) 240ms both;
+      .hero-contact {
+        animation: editorial-fade-rise 600ms var(--ease-editorial) 280ms both;
       }
 
-      /* Scroll reveals (one-time 12px upward settle + opacity fade) */
-      html.has-js .reveal-item {
-        opacity: 0;
-        transform: translateY(12px);
+      .inline-link,
+      .contact-item,
+      .copy-state,
+      .work-num,
+      .work-cue {
+        transition: color 220ms var(--ease-editorial);
+      }
+
+      .inline-link::after,
+      .contact-item::after,
+      .work-trigger::after {
+        transition: transform 240ms var(--ease-editorial);
+      }
+
+      .work-panel {
         transition:
-          opacity 520ms var(--ease-swiss),
-          transform 520ms var(--ease-swiss);
-        transition-delay: var(--reveal-delay, 0ms);
-      }
-
-      html.has-js .reveal-item.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* Crisp 220ms horizontal fill sweeps & ink inversions */
-      .topbar-link,
-      .flat-btn,
-      .flat-btn .copy-feedback,
-      .index-trigger,
-      .index-trigger .status-accent,
-      .index-trigger .index-stack,
-      .tool-cell,
-      .footer-link {
-        transition: color 220ms var(--ease-swiss);
-      }
-
-      .topbar-link::before,
-      .flat-btn::before,
-      .index-trigger::before,
-      .tool-cell::before,
-      .footer-link::before {
-        transition: transform 220ms var(--ease-swiss);
-      }
-
-      /* Smooth 280ms accordion panel ease */
-      .index-panel {
-        transition:
-          grid-template-rows 280ms var(--ease-swiss),
-          opacity 280ms var(--ease-swiss);
+          grid-template-rows 260ms var(--ease-editorial),
+          opacity 260ms var(--ease-editorial);
       }
     }
 
     /* =========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================= */
-    @media (max-width: 880px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-rail {
-        border-top: none;
-        border-left: var(--rule);
-      }
-      .rail-structure {
+    @media (max-width: 860px) {
+      .vertical-axis {
         display: none;
       }
-      .index-trigger {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 8px 12px;
-      }
-      .index-stack {
-        grid-column: 1 / -1;
-      }
-      .index-tag-col {
-        grid-column: 1 / -1;
-        justify-content: flex-start;
-      }
-      .index-panel-content {
-        grid-template-columns: 1fr;
-      }
-      .panel-meta {
-        border-left: none;
-        border-top: var(--rule);
-        padding-left: 0;
-        padding-top: 12px;
-      }
-      .tools-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .tool-cell {
-        border-bottom: var(--rule);
-      }
-      .tool-cell:nth-child(3n) {
-        border-right: none;
-      }
-      .tool-cell:nth-last-child(-n+3) {
-        border-bottom: none;
-      }
-    }
 
-    @media (max-width: 560px) {
-      .topbar-inner {
-        padding: 12px 18px;
+      .corner-bar {
+        padding: 22px 24px 0;
       }
-      .topbar-nav {
-        gap: 10px;
+
+      .page-grid {
+        padding: 0 24px 72px;
       }
-      .canvas {
-        padding: 32px 18px 48px;
-        gap: 48px;
+
+      .hero {
+        padding: 64px 0 72px;
       }
-      .poster-block {
-        padding: 28px 22px;
-        min-height: 220px;
+
+      .line-1,
+      .line-2,
+      .line-3,
+      .hero-contact {
+        margin-left: 0;
+        padding-left: 0;
       }
-      .tools-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      .band {
+        grid-template-columns: 1fr;
+        gap: 12px;
       }
-      .tool-cell:nth-child(3n) {
-        border-right: var(--rule);
+
+      .band--work {
+        padding-top: 8px;
+        padding-bottom: 64px;
       }
-      .tool-cell:nth-child(2n) {
-        border-right: none;
+
+      .band-label {
+        padding-right: 0;
+        padding-top: 0;
       }
-      .tool-cell:nth-last-child(-n+3) {
-        border-bottom: var(--rule);
+
+      .band-content {
+        padding-left: 0;
       }
-      .tool-cell:nth-last-child(-n+2) {
-        border-bottom: none;
+
+      .work-trigger {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 16px;
       }
-      .footer-inner {
-        padding: 18px 18px 24px;
+
+      .work-status {
+        grid-column: 1 / 2;
+      }
+
+      .work-cue {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+      }
+
+      .site-footer {
+        padding: 0 24px 28px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. TOP HAIRLINE BAR -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#top" class="brand-mark">
-        <span class="brand-square" aria-hidden="true"></span>
-        <span>HAZIQ</span>
-      </a>
+  <!-- 1. MINIMAL CORNER BAR -->
+  <header class="corner-bar">
+    <a href="#top" class="inline-link">HAZIQ</a>
 
-      <nav class="topbar-nav" aria-label="Primary navigation">
-        <a class="topbar-link" href="#work"><span>WORK</span></a>
-        <a class="topbar-link" href="#tools"><span>TOOLS</span></a>
-        <a class="topbar-link" href="#contact"><span>CONTACT</span></a>
-      </nav>
-    </div>
+    <nav class="corner-nav" aria-label="Primary navigation">
+      <a class="inline-link" href="#work">WORK</a>
+      <span class="nav-sep" aria-hidden="true">&middot;</span>
+      <a class="inline-link" href="#tools">TOOLS</a>
+      <span class="nav-sep" aria-hidden="true">&middot;</span>
+      <a class="inline-link" href="#contact">CONTACT</a>
+    </nav>
   </header>
 
-  <main class="canvas" id="top">
+  <main class="page-grid" id="top">
+    <!-- Single 1px vertical hairline axis at ~35% on desktop -->
+    <div class="vertical-axis" aria-hidden="true"></div>
 
-    <!-- 2. HERO POSTER BLOCK -->
-    <section class="hero-grid" aria-label="Introduction">
-      <div class="poster-mask">
-        <div class="poster-block">
-          <div class="poster-meta">
-            <span>INDEX // 2026</span>
-            <span>01</span>
-          </div>
+    <!-- 2. HERO (STAGGERED DISPLAY HEADLINE + QUIET CONTACT LINKS ON AXIS) -->
+    <section class="hero" aria-label="Introduction">
+      <h1 class="hero-headline">
+        <span class="line-mask"><span class="line-text line-1">Haziq</span></span>
+        <span class="line-mask"><span class="line-text line-2">Systems, scripts</span></span>
+        <span class="line-mask"><span class="line-text line-3">&amp; web builds.</span></span>
+      </h1>
 
-          <div>
-            <div class="title-mask">
-              <h1 class="poster-title">HAZIQ</h1>
-            </div>
-            <div class="sub-mask">
-              <p class="poster-sub">SYSTEMS, SCRIPTS &amp; EXPERIMENTS.</p>
-            </div>
-          </div>
-        </div>
+      <div class="hero-contact" id="contact">
+        <a
+          class="contact-item"
+          href="https://github.com/h4z1q"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub @h4z1q"
+        >
+          <span>GitHub &mdash; @h4z1q &#8599;</span>
+        </a>
+
+        <button
+          type="button"
+          class="contact-item"
+          data-copy-discord="h4ziqkk"
+          aria-label="Copy Discord handle h4ziqkk"
+        >
+          <span>Discord &mdash; h4ziqkk</span>
+          <span class="copy-state" data-copy-state></span>
+        </button>
       </div>
-
-      <aside class="hero-rail" aria-label="Structure and contact">
-        <div class="rail-structure">
-          <div class="rail-code">MONOGRAPH // 01</div>
-          <div class="arch-glyph" aria-hidden="true"></div>
-        </div>
-
-        <div class="contact-stack">
-          <a
-            class="flat-btn"
-            href="https://github.com/h4z1q"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>GITHUB / @H4Z1Q</span>
-            <span>&#8599;</span>
-          </a>
-
-          <button
-            type="button"
-            class="flat-btn"
-            data-copy-discord="h4ziqkk"
-            aria-label="Copy Discord handle h4ziqkk"
-          >
-            <span>DISCORD / H4ZIQKK</span>
-            <span class="copy-feedback" data-copy-label>COPY</span>
-          </button>
-        </div>
-      </aside>
     </section>
 
-    <!-- 3. SELECTED WORK / CASE INDEX -->
+    <!-- 3. WORK INDEX (CLEAN HORIZONTAL HAIRLINES) -->
     <!-- =====================================================================
-         EDIT OR ADD INDEX ENTRIES BELOW:
-         Duplicate one .index-item block and update its number, stack, and panel.
+         EDIT OR ADD WORK ROWS BELOW
          ===================================================================== -->
-    <section class="section-anchor" id="work" aria-labelledby="work-heading">
-      <div class="sec-head reveal-item">
-        <h2 class="sec-title" id="work-heading">SELECTED WORK</h2>
-        <span class="sec-meta">INDEX // 01&ndash;03</span>
-      </div>
+    <section class="band band--work" id="work" aria-labelledby="work-label">
+      <div class="band-label" id="work-label">Work</div>
 
-      <div class="index-table">
+      <div class="band-content">
+        <div class="work-list">
 
-        <!-- 01 -->
-        <div class="index-item reveal-item" style="--reveal-delay: 0ms;">
-          <button
-            type="button"
-            class="index-trigger"
-            aria-expanded="false"
-            aria-controls="panel-01"
-          >
-            <span class="index-name">01 &mdash; PORTFOLIO + REDIS COUNTER</span>
-            <span class="index-status status-accent">LIVE</span>
-            <span class="index-stack">HTML/CSS/JS &middot; REDIS &middot; VERCEL</span>
-            <span class="index-tag-col">
-              <span class="row-tag">CURRENT SITE</span>
-              <span aria-hidden="true">+</span>
-            </span>
-          </button>
+          <!-- 01 -->
+          <div class="work-row">
+            <button
+              type="button"
+              class="work-trigger"
+              aria-expanded="false"
+              aria-controls="work-panel-01"
+            >
+              <span class="work-main">
+                <span class="work-title"><span class="work-num">01 &mdash;</span> Portfolio + Redis Counter</span>
+                <span class="work-stack">(HTML/CSS/JS &middot; Redis &middot; Vercel)</span>
+              </span>
+              <span class="work-status">Current Site</span>
+              <span class="work-cue" aria-hidden="true">+</span>
+            </button>
 
-          <div class="index-panel" id="panel-01" aria-hidden="true">
-            <div class="index-panel-inner">
-              <div class="index-panel-content">
-                <p class="panel-summary">
-                  Decoupled Redis visit counter wired so the count survives full code rewrites.
-                </p>
-                <div class="panel-meta">
-                  <span><strong>STATUS:</strong> LIVE</span>
-                  <span><strong>STACK:</strong> HTML/CSS/JS &middot; REDIS &middot; VERCEL</span>
-                  <span><strong>TAG:</strong> CURRENT SITE</span>
+            <div class="work-panel" id="work-panel-01" aria-hidden="true">
+              <div class="work-panel-inner">
+                <div class="work-panel-body">
+                  <p class="work-desc">Decoupled Redis visit counter wired so the count survives full code rewrites.</p>
+                  <span>HTML/CSS/JS &middot; Redis &middot; Vercel</span>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- 02 -->
-        <div class="index-item reveal-item" style="--reveal-delay: 60ms;">
-          <button
-            type="button"
-            class="index-trigger"
-            aria-expanded="false"
-            aria-controls="panel-02"
-          >
-            <span class="index-name">02 &mdash; LINUX &amp; GAMING CONFIGS / SCRIPTS</span>
-            <span class="index-status">LOCAL</span>
-            <span class="index-stack">PYTHON &middot; FABRIC &middot; CARL-BOT</span>
-            <span class="index-tag-col">
-              <span class="row-tag">NO PUBLIC REPO</span>
-              <span aria-hidden="true">+</span>
-            </span>
-          </button>
+          <!-- 02 -->
+          <div class="work-row">
+            <button
+              type="button"
+              class="work-trigger"
+              aria-expanded="false"
+              aria-controls="work-panel-02"
+            >
+              <span class="work-main">
+                <span class="work-title"><span class="work-num">02 &mdash;</span> Linux &amp; Gaming Configs</span>
+                <span class="work-stack">(Python &middot; Fabric &middot; Carl-bot)</span>
+              </span>
+              <span class="work-status">Local / Private</span>
+              <span class="work-cue" aria-hidden="true">+</span>
+            </button>
 
-          <div class="index-panel" id="panel-02" aria-hidden="true">
-            <div class="index-panel-inner">
-              <div class="index-panel-content">
-                <p class="panel-summary">
-                  Minecraft 1.21.11 Fabric setup, Discord regex rules, and daily Python utilities.
-                </p>
-                <div class="panel-meta">
-                  <span><strong>STATUS:</strong> LOCAL</span>
-                  <span><strong>STACK:</strong> PYTHON &middot; FABRIC &middot; CARL-BOT</span>
-                  <span><strong>TAG:</strong> NO PUBLIC REPO</span>
+            <div class="work-panel" id="work-panel-02" aria-hidden="true">
+              <div class="work-panel-inner">
+                <div class="work-panel-body">
+                  <p class="work-desc">Minecraft 1.21.11 Fabric setup, Discord regex rules, and daily Python utilities.</p>
+                  <span>Python &middot; Fabric &middot; Carl-bot</span>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- 03 -->
-        <div class="index-item reveal-item" style="--reveal-delay: 120ms;">
-          <button
-            type="button"
-            class="index-trigger"
-            aria-expanded="false"
-            aria-controls="panel-03"
-          >
-            <span class="index-name">03 &mdash; UNRELEASED BUILD</span>
-            <span class="index-status">PENDING</span>
-            <span class="index-stack">TBD</span>
-            <span class="index-tag-col">
-              <span aria-hidden="true">+</span>
-            </span>
-          </button>
+          <!-- 03 -->
+          <div class="work-row">
+            <button
+              type="button"
+              class="work-trigger"
+              aria-expanded="false"
+              aria-controls="work-panel-03"
+            >
+              <span class="work-main">
+                <span class="work-title"><span class="work-num">03 &mdash;</span> Next Build</span>
+                <span class="work-stack">(TBD)</span>
+              </span>
+              <span class="work-status">In Progress</span>
+              <span class="work-cue" aria-hidden="true">+</span>
+            </button>
 
-          <div class="index-panel" id="panel-03" aria-hidden="true">
-            <div class="index-panel-inner">
-              <div class="index-panel-content">
-                <p class="panel-summary">
-                  Reserved slot for the next public release.
-                </p>
-                <div class="panel-meta">
-                  <span><strong>STATUS:</strong> PENDING</span>
-                  <span><strong>STACK:</strong> TBD</span>
+            <div class="work-panel" id="work-panel-03" aria-hidden="true">
+              <div class="work-panel-inner">
+                <div class="work-panel-body">
+                  <p class="work-desc">Reserved slot for the next public release.</p>
+                  <span>TBD</span>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
+        </div>
       </div>
     </section>
 
-    <!-- 4. TOOLS / STACK ROW -->
-    <section class="section-anchor" id="tools" aria-labelledby="tools-heading">
-      <div class="sec-head reveal-item">
-        <h2 class="sec-title" id="tools-heading">TOOLS / STACK</h2>
-        <span class="sec-meta">ENVIRONMENT</span>
-      </div>
+    <!-- 4. TOOLS (ONE QUIET, UNBOXED MONO LINE) -->
+    <section class="band band--tools" id="tools" aria-labelledby="tools-label">
+      <div class="band-label" id="tools-label">Tools</div>
 
-      <div class="tools-strip reveal-item" role="list">
-        <span class="tool-cell" role="listitem"><span>HTML/CSS/JS</span></span>
-        <span class="tool-cell" role="listitem"><span>PYTHON</span></span>
-        <span class="tool-cell" role="listitem"><span>LINUX MINT</span></span>
-        <span class="tool-cell" role="listitem"><span>GIT</span></span>
-        <span class="tool-cell" role="listitem"><span>REDIS</span></span>
-        <span class="tool-cell" role="listitem"><span>AI-ASSISTED DEV</span></span>
+      <div class="band-content">
+        <p class="tools-line">HTML/CSS/JS &middot; Python &middot; Linux Mint &middot; Git &middot; Redis &middot; AI-assisted dev</p>
       </div>
     </section>
 
   </main>
 
-  <!-- 5. FOOTER / VISIT LOG -->
-  <footer class="footer section-anchor" id="contact">
-    <div class="footer-inner reveal-item">
-      <div class="visit-log" title="Stored persistently in Upstash Redis">
-        <span class="visit-marker" aria-hidden="true"></span>
-        <span>VISITS LOGGED:</span>
-        <span id="visit-count">#___</span>
-      </div>
-
-      <div class="footer-links">
-        <a
-          class="footer-link"
-          href="https://github.com/h4z1q"
-          target="_blank"
-          rel="noopener noreferrer"
-        ><span>GITHUB / @H4Z1Q</span></a>
-        <button
-          type="button"
-          class="footer-link"
-          data-copy-discord="h4ziqkk"
-          aria-label="Copy Discord handle h4ziqkk"
-        ><span>DISCORD / H4ZIQKK <span data-copy-label></span></span></button>
-        <span>HAZIQ // 2026</span>
-      </div>
+  <!-- 5. FOOTER (MINIMAL TOP HAIRLINE) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="visits-readout" title="Stored persistently in Upstash Redis">
+        VISITS: <span id="visit-count">#___</span>
+      </span>
+      <span>HAZIQ &middot; 2026</span>
     </div>
   </footer>
 
@@ -1153,40 +790,9 @@
     })();
 
     /* =========================================================================
-       ONE-TIME SCROLL REVEAL (IntersectionObserver)
+       WORK INDEX ROW EXPANSION
        ========================================================================= */
-    (function initScrollReveals() {
-      const revealEls = document.querySelectorAll('.reveal-item');
-      if (!revealEls.length) return;
-
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reducedMotion || !('IntersectionObserver' in window)) {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.08,
-          rootMargin: '0px 0px -16px 0px',
-        }
-      );
-
-      revealEls.forEach((el) => observer.observe(el));
-    })();
-
-    /* =========================================================================
-       SWISS INDEX ROW SMOOTH ACCORDION (280ms)
-       ========================================================================= */
-    document.querySelectorAll('.index-trigger').forEach((trigger) => {
+    document.querySelectorAll('.work-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const panelId = trigger.getAttribute('aria-controls');
         const panel = document.getElementById(panelId);
@@ -1199,20 +805,19 @@
         panel.classList.toggle('is-open', nextOpen);
         panel.setAttribute('aria-hidden', String(!nextOpen));
 
-        const cue = trigger.querySelector('.index-tag-col span[aria-hidden="true"]');
-        if (cue) cue.textContent = nextOpen ? '-' : '+';
+        const cue = trigger.querySelector('.work-cue');
+        if (cue) cue.textContent = nextOpen ? '−' : '+';
       });
     });
 
     /* =========================================================================
-       DISCORD CLICK-TO-COPY WITH DEADPAN MONO FEEDBACK
+       DISCORD CLICK-TO-COPY WITH SUBTLE COPIED STATE
        ========================================================================= */
     document.querySelectorAll('[data-copy-discord]').forEach((btn) => {
       let timer = null;
       btn.addEventListener('click', async () => {
         const handle = btn.getAttribute('data-copy-discord');
-        const label = btn.querySelector('[data-copy-label]');
-        const defaultText = label && label.closest('.hero-rail') ? 'COPY' : '';
+        const stateEl = btn.querySelector('[data-copy-state]');
 
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1232,13 +837,13 @@
           console.error('Clipboard copy fallback failed:', err);
         }
 
-        if (label) {
-          label.textContent = defaultText ? 'COPIED' : '[COPIED]';
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            label.textContent = defaultText;
-          }, 1400);
-        }
+        btn.classList.add('is-copied');
+        if (stateEl) stateEl.textContent = 'Copied';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (stateEl) stateEl.textContent = '';
+        }, 1400);
       });
     });
   </script>

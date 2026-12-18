@@ -1,6 +1,6 @@
 # Haziq — Portfolio
 
-An Architectural Brutalism / Swiss Editorial Print portfolio hosted on Vercel with an independent, persistent visit counter backed by Upstash Redis.
+An ultra-clean Swiss Editorial / Asymmetric Typography portfolio hosted on Vercel with an independent, persistent visit counter backed by Upstash Redis.
 
 ## Project Structure
 
