@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Haziq — Systems, scripts & web builds. Interactive dark parallax portfolio." />
+  <meta name="description" content="Haziq — Python scripts, Linux Mint setups, and web builds." />
   <meta name="theme-color" content="#07090d" />
-  <title>HAZIQ — Quiet Systems</title>
+  <title>HAZIQ</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2307090d'/%3E%3Ccircle cx='21' cy='11' r='6' fill='%23d9383a'/%3E%3Cpath d='M7 9h2.5v5.5h6V9H18v14h-2.5v-6h-6v6H7V9z' fill='%23f4efe6'/%3E%3C/svg%3E" />
 
   <!-- Google tag (gtag.js) -->
@@ -17,16 +17,15 @@
     gtag('config', 'G-X8ELN6HNH7');
   </script>
 
-  <!-- Fonts: Space Grotesk + Syne + IBM Plex Mono + Noto Serif JP -->
+  <!-- Fonts: Space Grotesk + IBM Plex Mono + Noto Serif JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+JP:wght@500;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+JP:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg: #07090d;
       --bg-surface: #0d1017;
-      --bg-card: rgba(14, 18, 26, 0.84);
       --text: #f4efe6;
       --text-muted: #98a0ad;
       --crimson: #d9383a;
@@ -34,9 +33,8 @@
       --amber: #f2b872;
       --ok: #4ade80;
       --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.2);
+      --border-strong: rgba(255, 255, 255, 0.22);
       --font-display: 'Space Grotesk', sans-serif;
-      --font-hero: 'Space Grotesk', sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
       --font-jp: 'Noto Serif JP', serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -63,7 +61,8 @@
       font-family: var(--font-mono);
       font-size: 13px;
       line-height: 1.65;
-      overflow-x: hidden;
+      /* overflow-x: clip preserves position: sticky inside #work */
+      overflow-x: clip;
       position: relative;
     }
 
@@ -99,24 +98,71 @@
       height: 100%;
       pointer-events: none;
       z-index: 25;
-      opacity: 0.78;
+      opacity: 0.72;
     }
 
-    /* Subtle mouse-tracked lantern glow */
-    .cursor-glow {
+    /* Precision Dot + 24px Hairline Ring Cursor (desktop fine pointers only) */
+    .cursor-dot,
+    .cursor-ring {
+      display: none;
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       pointer-events: none;
-      z-index: 24;
-      background: radial-gradient(
-        520px circle at var(--mx, 50%) var(--my, 35%),
-        rgba(217, 56, 58, 0.09),
-        transparent 62%
-      );
+      z-index: 90;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 180ms var(--ease);
+    }
+
+    @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .cursor-dot,
+      .cursor-ring {
+        display: block;
+      }
+
+      .cursor-dot {
+        width: 6px;
+        height: 6px;
+        margin-left: -3px;
+        margin-top: -3px;
+        border-radius: 50%;
+        background-color: var(--crimson);
+      }
+
+      .cursor-ring {
+        width: 24px;
+        height: 24px;
+        margin-left: -12px;
+        margin-top: -12px;
+        border-radius: 50%;
+        border: 1px solid rgba(244, 239, 230, 0.55);
+        transition:
+          opacity 180ms var(--ease),
+          width 180ms var(--ease),
+          height 180ms var(--ease),
+          margin 180ms var(--ease),
+          border-color 180ms var(--ease),
+          background-color 180ms var(--ease);
+      }
+
+      body.cursor-visible .cursor-dot,
+      body.cursor-visible .cursor-ring {
+        opacity: 1;
+      }
+
+      body.cursor-hover .cursor-ring {
+        width: 34px;
+        height: 34px;
+        margin-left: -17px;
+        margin-top: -17px;
+        border-color: var(--crimson);
+        background-color: rgba(217, 56, 58, 0.08);
+      }
     }
 
     /* =========================================================================
-       TOP ATMOSPHERIC NAVBAR
+       TOP NAVBAR
        ========================================================================= */
     .navbar {
       position: fixed;
@@ -124,7 +170,7 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(7, 9, 13, 0.68);
+      background: rgba(7, 9, 13, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -158,7 +204,6 @@
       font-weight: 700;
       font-size: 13px;
       border-radius: 3px;
-      box-shadow: 0 0 18px rgba(217, 56, 58, 0.45);
     }
 
     .brand-text {
@@ -208,16 +253,15 @@
       font-weight: 600;
       font-size: 10px;
       letter-spacing: 0.12em;
-      transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+      transition: background-color 200ms var(--ease);
     }
 
     .nav-cta:hover {
       background: #ef4444;
-      transform: translateY(-1px);
     }
 
     /* =========================================================================
-       1. LAYERED PARALLAX HERO (00:00 - 00:05)
+       1. LAYERED PARALLAX HERO (60FPS LERP + TRANSFORM3D ONLY)
        ========================================================================= */
     .hero {
       position: relative;
@@ -237,6 +281,7 @@
       inset: -6% 0 -8% 0;
       z-index: 1;
       will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     .hero-bg-layer img {
@@ -258,7 +303,6 @@
       pointer-events: none;
     }
 
-    /* Top-left editorial hook */
     .hero-top {
       position: relative;
       z-index: 5;
@@ -270,10 +314,12 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 24px;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     .hero-copy {
-      max-width: 470px;
+      max-width: 480px;
     }
 
     .hero-kicker {
@@ -293,14 +339,13 @@
       height: 6px;
       background: var(--crimson);
       border-radius: 50%;
-      box-shadow: 0 0 10px var(--crimson);
     }
 
     .hero-heading {
       font-family: var(--font-display);
       font-weight: 700;
       font-size: clamp(1.9rem, 3.3vw, 2.85rem);
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: -0.03em;
       text-transform: uppercase;
       margin: 0 0 14px;
@@ -311,7 +356,7 @@
       margin: 0;
       font-size: 12px;
       color: #c7ccd6;
-      max-width: 40ch;
+      max-width: 42ch;
       line-height: 1.65;
     }
 
@@ -335,12 +380,13 @@
       text-align: center;
       pointer-events: none;
       will-change: transform;
+      transform: translate3d(0, 0, 0);
       padding: 0 28px;
     }
 
     .hero-wordmark {
       margin: 0;
-      font-family: var(--font-hero);
+      font-family: var(--font-display);
       font-weight: 700;
       font-size: clamp(3.1rem, 12.8vw, 11.4rem);
       line-height: 0.88;
@@ -348,7 +394,6 @@
       padding-left: 0.22em;
       text-transform: uppercase;
       color: rgba(247, 244, 238, 0.96);
-      text-shadow: 0 12px 42px rgba(0, 0, 0, 0.55);
       user-select: none;
     }
 
@@ -362,6 +407,7 @@
       z-index: 4;
       pointer-events: none;
       will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     .hero-foreground svg {
@@ -370,7 +416,7 @@
       display: block;
     }
 
-    /* Bottom Hero Chapter Pager 01 02 03 04 */
+    /* Bottom Hero Chapter Pager */
     .hero-bottom {
       position: relative;
       z-index: 6;
@@ -434,7 +480,7 @@
     }
 
     /* =========================================================================
-       2. NARRATIVE INTRO + STATS STRIP (00:05 - 00:06)
+       2. PLAIN INTRO + STATS STRIP
        ========================================================================= */
     .intro-grid {
       display: grid;
@@ -488,13 +534,12 @@
       text-transform: uppercase;
       color: var(--text);
       background: rgba(255, 255, 255, 0.03);
-      transition: border-color 220ms var(--ease), background-color 220ms var(--ease), transform 220ms var(--ease);
+      transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
     }
 
     .btn-ghost:hover {
       border-color: var(--crimson);
       background: var(--crimson-soft);
-      transform: translateY(-1px);
     }
 
     .btn-ghost--accent {
@@ -536,195 +581,189 @@
     }
 
     /* =========================================================================
-       3. ATMOSPHERIC VISUAL SHOWCASE GRID (00:06 - 00:09)
+       3. FULL-BLEED HORIZONTAL EDITORIAL SPLIT: STICKY ART + SCROLLING CHAPTERS
        ========================================================================= */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-      gap: 18px;
-      margin-top: 24px;
-    }
-
-    .showcase-stack {
-      display: grid;
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .scene-card {
+    .split-showcase {
       position: relative;
-      overflow: hidden;
+      z-index: 6;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      scroll-margin-top: 64px;
+    }
+
+    .split-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 64px 28px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Sticky left artwork stage */
+    .sticky-stage {
+      position: sticky;
+      top: 86px;
+      height: clamp(420px, 68vh, 620px);
       border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--bg-surface);
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      text-align: left;
-      cursor: pointer;
+      overflow: hidden;
     }
 
-    .scene-card--hero {
-      min-height: 460px;
-    }
-
-    .scene-card img {
+    .stage-frame {
       position: absolute;
       inset: 0;
+      opacity: 0;
+      transition: opacity 450ms var(--ease);
+      will-change: opacity;
+    }
+
+    .stage-frame.is-active {
+      opacity: 1;
+    }
+
+    .stage-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 650ms var(--ease), filter 450ms var(--ease);
-      filter: brightness(0.84) contrast(1.06);
+      display: block;
+      filter: brightness(0.88) contrast(1.06);
     }
 
-    .scene-card:hover img {
-      transform: scale(1.05);
-      filter: brightness(0.95) contrast(1.08);
-    }
-
-    .scene-overlay {
+    .stage-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7, 9, 13, 0.08) 0%, rgba(7, 9, 13, 0.45) 55%, rgba(7, 9, 13, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(7, 9, 13, 0.25) 0%, rgba(7, 9, 13, 0.1) 50%, rgba(7, 9, 13, 0.88) 100%);
       pointer-events: none;
     }
 
-    .scene-content {
-      position: relative;
-      z-index: 2;
-      padding: 22px 24px;
+    .stage-hud {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      z-index: 3;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .scene-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      align-self: flex-start;
-      padding: 3px 8px;
-      border-radius: 2px;
-      background: rgba(7, 9, 13, 0.8);
-      border: 1px solid rgba(217, 56, 58, 0.45);
-      color: var(--text);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+    .stage-caption-num {
+      font-size: 11px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
-    .scene-tag-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
+    .stage-caption-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .stage-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stage-dot {
+      width: 22px;
+      height: 3px;
+      background: rgba(244, 239, 230, 0.25);
+      transition: background-color 280ms var(--ease), width 280ms var(--ease);
+    }
+
+    .stage-dot.is-active {
+      width: 34px;
       background: var(--crimson);
     }
 
-    .scene-tag-dot--ok {
-      background: var(--ok);
+    /* Right scrolling project chapters */
+    .chapters-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
     }
 
-    .scene-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(1.15rem, 2vw, 1.55rem);
-      letter-spacing: -0.02em;
+    .chapters-intro {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapters-kicker {
+      font-size: 10px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin: 4px 0 0;
-      color: var(--text);
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 10px;
     }
 
-    .scene-desc {
-      margin: 0;
-      font-size: 12px;
-      color: #c7ccd6;
-      max-width: 44ch;
-    }
-
-    /* =========================================================================
-       4. WORK CHAPTERS + EXPANDABLE DEVELOPER RUBRIC (00:10)
-       ========================================================================= */
-    .work-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 24px 48px;
-      align-items: end;
-      margin-bottom: 40px;
-    }
-
-    .work-headline {
+    .chapters-heading {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
-      line-height: 1.02;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.04;
       letter-spacing: -0.03em;
       text-transform: uppercase;
       margin: 0;
     }
 
-    .work-sub {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 12px;
-      line-height: 1.75;
-    }
-
-    .work-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .work-row {
+    .project-chapter {
+      padding: 88px 0;
       border-bottom: 1px solid var(--border);
-      transition: background-color 220ms var(--ease);
+      opacity: 0.48;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 420ms var(--ease), transform 420ms var(--ease);
+      will-change: opacity, transform;
     }
 
-    .work-trigger {
+    .project-chapter:last-child {
+      border-bottom: none;
+    }
+
+    .project-chapter.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .chapter-mobile-img {
+      display: none;
       width: 100%;
-      padding: 24px 6px;
-      display: grid;
-      grid-template-columns: 54px minmax(0, 1fr) auto auto;
-      align-items: baseline;
-      gap: 12px 24px;
-      text-align: left;
-      transition: background-color 220ms var(--ease);
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
     }
 
-    .work-trigger:hover,
-    .work-trigger[aria-expanded="true"] {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .work-num {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--crimson);
-      letter-spacing: 0.1em;
-    }
-
-    .work-main {
+    .chapter-meta {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .work-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .work-stack {
+    .chapter-idx {
       font-size: 11px;
-      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--crimson);
     }
 
-    .work-status {
+    .chapter-status {
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.12em;
@@ -733,110 +772,83 @@
       border-radius: 2px;
       border: 1px solid var(--border-strong);
       color: var(--text-muted);
-      white-space: nowrap;
     }
 
-    .work-status--live {
+    .chapter-status--live {
       border-color: rgba(74, 222, 128, 0.45);
       color: var(--ok);
     }
 
-    .work-cue {
-      font-size: 14px;
+    .chapter-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .chapter-copy {
+      margin: 0 0 22px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #d6d9e0;
+      max-width: 52ch;
+    }
+
+    .chapter-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-tag {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 11px;
       color: var(--text-muted);
-      width: 16px;
-      text-align: right;
-      transition: color 200ms var(--ease);
     }
 
-    .work-trigger:hover .work-cue,
-    .work-trigger[aria-expanded="true"] .work-cue {
-      color: var(--crimson);
-    }
-
-    /* Expandable Case-Study Rubric Panel */
-    .work-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 280ms var(--ease), opacity 280ms var(--ease);
-    }
-
-    .work-panel.is-open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .work-panel-inner {
-      overflow: hidden;
-      min-height: 0;
-    }
-
-    .work-panel-body {
-      padding: 6px 6px 28px 78px;
-    }
-
-    .rubric-list {
-      margin: 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .rubric-row {
-      display: grid;
-      grid-template-columns: 112px minmax(0, 1fr);
-      gap: 8px 24px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: baseline;
-    }
-
-    .rubric-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .rubric-term {
+    .chapter-link {
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--crimson);
-    }
-
-    .rubric-val {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.7;
-      color: #e4e0d8;
-    }
-
-    .rubric-val--muted {
-      color: var(--text-muted);
-    }
-
-    .rubric-link {
       color: var(--text);
       border-bottom: 1px solid var(--crimson);
       padding-bottom: 2px;
-      transition: color 200ms var(--ease), border-color 200ms var(--ease);
+      transition: color 200ms var(--ease);
     }
 
-    .rubric-link:hover {
+    .chapter-link:hover {
       color: var(--crimson);
     }
 
-    .work-wip-note {
-      margin: 0;
+    .chapter-private {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      font-size: 12px;
-      line-height: 1.7;
     }
 
     /* Tools Strip */
+    .tools-section {
+      padding: 56px 0;
+      scroll-margin-top: 72px;
+    }
+
     .tools-wrap {
-      margin-top: 56px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -874,11 +886,11 @@
     }
 
     /* =========================================================================
-       5. INTERACTIVE "AFTERLIGHT" TEMPLE FINALE (00:11 - 00:13)
+       4. CLOSING AFTERLIGHT TEMPLE SCENE
        ========================================================================= */
     .afterlight {
       position: relative;
-      min-height: 540px;
+      min-height: 500px;
       width: 100%;
       overflow: hidden;
       border-top: 1px solid var(--border);
@@ -899,22 +911,15 @@
       object-fit: cover;
       object-position: center 45%;
       display: block;
-      transition: filter 600ms var(--ease), transform 800ms var(--ease);
-      filter: brightness(0.86) contrast(1.06);
-    }
-
-    .afterlight.is-lit .afterlight-bg img {
-      filter: brightness(1.06) contrast(1.1) saturate(1.18);
-      transform: scale(1.02);
     }
 
     .afterlight-glow {
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: radial-gradient(circle at 50% 56%, rgba(242, 184, 114, 0.24), transparent 50%);
+      background: radial-gradient(circle at 50% 56%, rgba(242, 184, 114, 0.28), transparent 52%);
       opacity: 0;
-      transition: opacity 600ms var(--ease);
+      transition: opacity 450ms var(--ease);
       pointer-events: none;
     }
 
@@ -927,7 +932,7 @@
       inset: 0;
       z-index: 2;
       background:
-        linear-gradient(180deg, #07090d 0%, rgba(7, 9, 13, 0.15) 28%, rgba(7, 9, 13, 0.45) 75%, #07090d 100%),
+        linear-gradient(180deg, #07090d 0%, rgba(7, 9, 13, 0.18) 28%, rgba(7, 9, 13, 0.45) 75%, #07090d 100%),
         linear-gradient(90deg, rgba(7, 9, 13, 0.78) 0%, rgba(7, 9, 13, 0.18) 55%, rgba(7, 9, 13, 0.65) 100%);
       pointer-events: none;
     }
@@ -946,7 +951,7 @@
     }
 
     .afterlight-card {
-      max-width: 460px;
+      max-width: 450px;
       background: rgba(9, 11, 16, 0.84);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -983,7 +988,7 @@
     }
 
     /* =========================================================================
-       FOOTER & PERSISTENT REDIS VISIT COUNTER
+       FOOTER & PERSISTENT REDIS COUNTER
        ========================================================================= */
     .footer {
       border-top: 1px solid var(--border);
@@ -1029,7 +1034,6 @@
 
     .visit-dot--ok {
       background: var(--ok);
-      box-shadow: 0 0 10px rgba(74, 222, 128, 0.65);
     }
 
     .visit-dot--warn {
@@ -1063,17 +1067,17 @@
     }
 
     /* =========================================================================
-       SCROLL REVEAL
+       SCROLL REVEAL & REDUCED MOTION
        ========================================================================= */
     @media (prefers-reduced-motion: no-preference) {
       .reveal {
         opacity: 0;
-        transform: translateY(16px);
-        transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+        transform: translate3d(0, 14px, 0);
+        transition: opacity 550ms var(--ease), transform 550ms var(--ease);
       }
       .reveal.is-visible {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
       }
     }
 
@@ -1086,28 +1090,38 @@
         animation: none !important;
       }
       #ember-canvas,
-      .cursor-glow {
-        display: none;
+      .cursor-dot,
+      .cursor-ring {
+        display: none !important;
+      }
+      .project-chapter {
+        opacity: 1;
+        transform: none;
       }
     }
 
     /* =========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================= */
-    @media (max-width: 920px) {
-      .intro-grid,
-      .work-head,
-      .showcase-grid {
+    @media (max-width: 900px) {
+      .intro-grid {
         grid-template-columns: 1fr;
       }
-      .scene-card--hero {
-        min-height: 300px;
+      .split-inner {
+        grid-template-columns: 1fr;
+        padding: 48px 24px 56px;
+        gap: 0;
       }
-      .showcase-stack {
-        grid-template-rows: auto;
+      .sticky-stage {
+        display: none;
       }
-      .work-panel-body {
-        padding-left: 6px;
+      .chapter-mobile-img {
+        display: block;
+      }
+      .project-chapter {
+        padding: 40px 0;
+        opacity: 1;
+        transform: none;
       }
       .afterlight-vertical {
         display: none;
@@ -1148,8 +1162,10 @@
       .hero-bottom {
         padding: 0 18px 22px;
       }
-      .container {
-        padding: 0 18px;
+      .container,
+      .split-inner {
+        padding-left: 18px;
+        padding-right: 18px;
       }
       .section-space {
         padding: 64px 0;
@@ -1157,22 +1173,6 @@
       .stats-strip {
         grid-template-columns: 1fr;
         gap: 20px;
-      }
-      .work-trigger {
-        grid-template-columns: 36px minmax(0, 1fr) auto;
-        gap: 8px 12px;
-      }
-      .work-status {
-        grid-column: 2 / 3;
-        justify-self: start;
-      }
-      .work-cue {
-        grid-column: 3 / 4;
-        grid-row: 1 / 2;
-      }
-      .rubric-row {
-        grid-template-columns: 1fr;
-        gap: 4px;
       }
       .afterlight-inner {
         padding: 48px 18px;
@@ -1185,9 +1185,10 @@
 </head>
 <body>
 
-  <!-- Floating Embers & Cursor Lantern Glow -->
+  <!-- Floating Embers Canvas & Precision Reticle Cursor -->
   <canvas id="ember-canvas" aria-hidden="true"></canvas>
-  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <!-- NAVBAR -->
   <header class="navbar">
@@ -1201,16 +1202,16 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link hide-mobile" href="#showcase">Showcase</a>
         <a class="nav-link" href="#work">Work</a>
-        <a class="nav-link hide-mobile" href="#afterlight">Afterlight</a>
+        <a class="nav-link hide-mobile" href="#tools">Tools</a>
+        <a class="nav-link hide-mobile" href="#afterlight">Site</a>
         <a class="nav-cta" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <!-- 1. LAYERED PARALLAX HERO -->
-  <section class="hero" id="hero" data-chapter="01" aria-label="Hero showcase">
+  <section class="hero" id="hero" data-chapter="01" aria-label="Hero">
     <div class="hero-bg-layer" data-parallax="0.16">
       <img src="/assets/hero-moon.jpg" alt="" />
     </div>
@@ -1220,18 +1221,18 @@
       <div class="hero-copy">
         <div class="hero-kicker">
           <span class="kicker-dot" aria-hidden="true"></span>
-          <span>SHADOWS OF CODE &middot; 2026</span>
+          <span>HAZIQ &middot; 2026</span>
         </div>
-        <h1 class="hero-heading">Where silence builds the unseen.</h1>
+        <h1 class="hero-heading">Python, Linux setups, and web builds.</h1>
         <p class="hero-sub">
-          Linux Mint workflows, Python utilities, and web systems—engineered clean and shipped fast without the noise.
+          Class 9 student building scripts, server tools, and clean websites on Linux Mint.
         </p>
       </div>
 
       <div class="jp-watermark" aria-hidden="true">静寂・構築</div>
     </div>
 
-    <!-- GIANT WORDMARK OVERLAPPED BY FOREGROUND RIDGE -->
+    <!-- GIANT WORDMARK OVERLAPPED BY FOREGROUND HILL -->
     <div class="hero-wordmark-wrap" data-parallax="0.34" aria-hidden="true">
       <p class="hero-wordmark">HAZIQ</p>
     </div>
@@ -1246,11 +1247,8 @@
             <stop offset="100%" stop-color="#07090d" />
           </linearGradient>
         </defs>
-        <!-- Distant misty slope -->
         <path d="M0,210 C220,145 380,105 560,130 C770,158 930,220 1160,175 C1290,150 1370,165 1440,185 L1440,320 L0,320 Z" fill="rgba(22, 31, 25, 0.78)" />
-        <!-- Main cypress hill overlapping the lower third of HAZIQ -->
         <path d="M0,255 C160,235 280,155 460,126 C610,102 765,165 940,210 C1120,252 1290,205 1440,192 L1440,320 L0,320 Z" fill="url(#hill-fade)" />
-        <!-- Subtle temple stone railing silhouette -->
         <g fill="#090b0f" opacity="0.92">
           <rect x="330" y="216" width="540" height="7" />
           <rect x="360" y="198" width="12" height="45" />
@@ -1260,7 +1258,6 @@
           <rect x="760" y="198" width="12" height="45" />
           <rect x="850" y="198" width="12" height="45" />
         </g>
-        <!-- Foreground crimson maple leaf accents -->
         <g fill="#9e2428" opacity="0.88">
           <circle cx="1290" cy="238" r="4" />
           <circle cx="1318" cy="222" r="5" />
@@ -1268,35 +1265,34 @@
           <circle cx="1264" cy="252" r="3.5" />
           <circle cx="1380" cy="226" r="4.5" />
         </g>
-        <!-- Bottom seamless blend into #07090d -->
         <rect x="0" y="275" width="1440" height="48" fill="#07090d" />
       </svg>
     </div>
 
     <div class="hero-bottom">
-      <div class="chapter-pager" role="navigation" aria-label="Chapter quick jump">
+      <div class="chapter-pager" role="navigation" aria-label="Section quick jump">
         <button type="button" class="pager-btn is-active" data-jump="#hero" data-chapter-idx="01">01</button>
-        <button type="button" class="pager-btn" data-jump="#showcase" data-chapter-idx="02">02</button>
+        <button type="button" class="pager-btn" data-jump="#intro" data-chapter-idx="02">02</button>
         <button type="button" class="pager-btn" data-jump="#work" data-chapter-idx="03">03</button>
         <button type="button" class="pager-btn" data-jump="#afterlight" data-chapter-idx="04">04</button>
       </div>
-      <span class="scroll-cue">Scroll to enter &darr;</span>
+      <span class="scroll-cue">Scroll down &darr;</span>
     </div>
   </section>
 
-  <!-- 2. NARRATIVE INTRO + STATS STRIP -->
-  <section class="container section-space reveal" id="intro">
+  <!-- 2. INTRO + LIVE STATS -->
+  <section class="container section-space reveal" id="intro" data-chapter="02">
     <div class="intro-grid">
       <h2 class="intro-title">
-        Linux terminal, clean scripts, one focused build.
+        Small tools, clean setups, nothing bloated.
       </h2>
 
       <div class="intro-body">
         <p>
-          Haziq builds lightweight Python tools, server automation, and minimalist web apps. Everything here is organized cleanly—decoupled backend persistence, zero-bloat UI experiments, and transparent case notes.
+          Everything I put online stays fast and easy to tear down and rebuild. The backend keeps its state even if I scrap the whole frontend.
         </p>
         <div class="intro-actions">
-          <a class="btn-ghost btn-ghost--accent" href="#work">Inspect Case Files &rarr;</a>
+          <a class="btn-ghost btn-ghost--accent" href="#work">See Projects &darr;</a>
           <a
             class="btn-ghost"
             href="https://github.com/h4z1q"
@@ -1319,215 +1315,131 @@
     <div class="stats-strip">
       <div>
         <div class="stat-num">03</div>
-        <div class="stat-label">Active Case Files</div>
+        <div class="stat-label">Projects</div>
       </div>
       <div>
         <div class="stat-num">06</div>
-        <div class="stat-label">Core Stack Tools</div>
+        <div class="stat-label">Core Tools</div>
       </div>
       <div>
         <div class="stat-num stat-num--red" id="stat-visits">#___</div>
-        <div class="stat-label">Persistent Redis Visits</div>
+        <div class="stat-label">Visits Logged in Redis</div>
       </div>
     </div>
   </section>
 
-  <!-- 3. ATMOSPHERIC VISUAL SHOWCASE -->
-  <section class="container section-space reveal" id="showcase" data-chapter="02" style="padding-top: 20px;">
-    <div class="showcase-grid">
-      <button type="button" class="scene-card scene-card--hero" data-open-case="work-panel-01">
-        <img src="/assets/showcase-torii.jpg" alt="Crimson maple branches framing a misty Japanese torii gate under a red moon" loading="lazy" />
-        <div class="scene-overlay" aria-hidden="true"></div>
-        <div class="scene-content">
-          <span class="scene-tag">
-            <span class="scene-tag-dot scene-tag-dot--ok" aria-hidden="true"></span>
-            Case 01 &middot; Live
-          </span>
-          <h3 class="scene-title">Portfolio + Redis Counter</h3>
-          <p class="scene-desc">Decoupled Upstash Redis persistence wired so visit history survives total frontend rewrites.</p>
+  <!-- 3. FULL-BLEED HORIZONTAL EDITORIAL SPLIT: STICKY ARTWORK + SCROLLING CHAPTERS -->
+  <section class="split-showcase" id="work" data-chapter="03" aria-label="Projects">
+    <div class="split-inner">
+
+      <!-- Sticky Artwork Frame (Left) -->
+      <div class="sticky-stage" aria-live="polite">
+        <div class="stage-frame is-active" data-stage-frame="0">
+          <img src="/assets/showcase-torii.jpg" alt="Portfolio and Redis counter artwork" />
         </div>
-      </button>
+        <div class="stage-frame" data-stage-frame="1">
+          <img src="/assets/showcase-lantern.jpg" alt="Linux and gaming configs artwork" />
+        </div>
+        <div class="stage-frame" data-stage-frame="2">
+          <img src="/assets/temple-afterlight.jpg" alt="Next build placeholder artwork" />
+        </div>
 
-      <div class="showcase-stack">
-        <button type="button" class="scene-card" data-open-case="work-panel-02">
-          <img src="/assets/showcase-lantern.jpg" alt="Glowing stone lantern beside charred cypress wood and wet slate steps" loading="lazy" />
-          <div class="scene-overlay" aria-hidden="true"></div>
-          <div class="scene-content">
-            <span class="scene-tag">
-              <span class="scene-tag-dot" aria-hidden="true"></span>
-              Case 02 &middot; Local
-            </span>
-            <h3 class="scene-title">Linux &amp; Gaming Configs</h3>
-            <p class="scene-desc">Minecraft 1.21.11 Fabric setup, Discord regex rules &amp; daily Python scripts.</p>
-          </div>
-        </button>
+        <div class="stage-vignette" aria-hidden="true"></div>
 
-        <button type="button" class="scene-card" data-open-case="work-panel-03">
-          <img src="/assets/temple-afterlight.jpg" alt="Nocturnal wooden temple facade with glowing shoji screens and red crescent moon" loading="lazy" />
-          <div class="scene-overlay" aria-hidden="true"></div>
-          <div class="scene-content">
-            <span class="scene-tag">
-              <span class="scene-tag-dot" aria-hidden="true"></span>
-              Case 03 &middot; Pending
-            </span>
-            <h3 class="scene-title">Next Build</h3>
-            <p class="scene-desc">Reserved slot for the upcoming public release and full build breakdown.</p>
+        <div class="stage-hud">
+          <div>
+            <div class="stage-caption-num" id="stage-num">01 / 03</div>
+            <h3 class="stage-caption-title" id="stage-title">Portfolio + Redis Counter</h3>
           </div>
-        </button>
+          <div class="stage-dots" aria-hidden="true">
+            <span class="stage-dot is-active" data-stage-dot="0"></span>
+            <span class="stage-dot" data-stage-dot="1"></span>
+            <span class="stage-dot" data-stage-dot="2"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrolling Project Chapters (Right — no clicking required to read) -->
+      <div class="chapters-col">
+        <div class="chapters-intro">
+          <div class="chapters-kicker">Selected Work</div>
+          <h2 class="chapters-heading">What I've actually built.</h2>
+        </div>
+
+        <!-- 01 -->
+        <article class="project-chapter is-active" data-project-idx="0" data-project-num="01 / 03" data-project-title="Portfolio + Redis Counter">
+          <img class="chapter-mobile-img" src="/assets/showcase-torii.jpg" alt="Portfolio and Redis counter artwork" loading="lazy" />
+          <div class="chapter-meta">
+            <span class="chapter-idx">01 &mdash; CURRENT SITE</span>
+            <span class="chapter-status chapter-status--live">LIVE</span>
+          </div>
+          <h3 class="chapter-title">Portfolio + Redis Counter</h3>
+          <p class="chapter-copy">
+            My site. Wanted to be able to wipe the whole frontend and redesign it whenever without resetting the visit count, so the count lives separately in Redis on Vercel.
+          </p>
+          <div class="chapter-bottom">
+            <div class="stack-row">
+              <span class="stack-tag">HTML/CSS/JS</span>
+              <span class="stack-tag">Redis</span>
+              <span class="stack-tag">Vercel</span>
+            </div>
+            <a
+              class="chapter-link"
+              href="https://github.com/h4z1q/haziq-portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+            >View Source &#8599;</a>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="project-chapter" data-project-idx="1" data-project-num="02 / 03" data-project-title="Linux & Gaming Configs">
+          <img class="chapter-mobile-img" src="/assets/showcase-lantern.jpg" alt="Linux and gaming configs artwork" loading="lazy" />
+          <div class="chapter-meta">
+            <span class="chapter-idx">02 &mdash; SETUP &amp; SCRIPTS</span>
+            <span class="chapter-status">LOCAL</span>
+          </div>
+          <h3 class="chapter-title">Linux &amp; Gaming Configs</h3>
+          <p class="chapter-copy">
+            Stuff I actually use on Linux Mint: a tuned Minecraft 1.21.11 Fabric setup, Discord regex filters that don't spam false positives, and small Python scripts.
+          </p>
+          <div class="chapter-bottom">
+            <div class="stack-row">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">Fabric 1.21.11</span>
+              <span class="stack-tag">Carl-bot / YAGPDB</span>
+            </div>
+            <span class="chapter-private">Local / Private</span>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="project-chapter" data-project-idx="2" data-project-num="03 / 03" data-project-title="Next Build">
+          <img class="chapter-mobile-img" src="/assets/temple-afterlight.jpg" alt="Next build placeholder artwork" loading="lazy" />
+          <div class="chapter-meta">
+            <span class="chapter-idx">03 &mdash; UP NEXT</span>
+            <span class="chapter-status">WIP</span>
+          </div>
+          <h3 class="chapter-title">Next Build</h3>
+          <p class="chapter-copy">
+            Nothing public here yet. Dropping it when it's done.
+          </p>
+          <div class="chapter-bottom">
+            <div class="stack-row">
+              <span class="stack-tag">TBD</span>
+            </div>
+            <span class="chapter-private">In Progress</span>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
 
-  <!-- 4. WORK CHAPTERS + EXPANDABLE DEVELOPER RUBRIC -->
-  <section class="container section-space reveal" id="work" data-chapter="03">
-    <div class="work-head">
-      <h2 class="work-headline">Three case files, zero bloat, built to last.</h2>
-      <p class="work-sub">
-        Click any index row below to open the engineering rubric—what it is, why it exists, how it's wired, what broke, and what stuck.
-      </p>
-    </div>
-
-    <div class="work-list">
-
-      <!-- 01 -->
-      <div class="work-row">
-        <button
-          type="button"
-          class="work-trigger"
-          aria-expanded="false"
-          aria-controls="work-panel-01"
-        >
-          <span class="work-num">01</span>
-          <span class="work-main">
-            <span class="work-title">Portfolio + Redis Counter</span>
-            <span class="work-stack">HTML/CSS/JS &middot; Redis &middot; Vercel</span>
-          </span>
-          <span class="work-status work-status--live">Current Site</span>
-          <span class="work-cue" aria-hidden="true">+</span>
-        </button>
-
-        <div class="work-panel" id="work-panel-01" aria-hidden="true" inert>
-          <div class="work-panel-inner">
-            <div class="work-panel-body">
-              <dl class="rubric-list">
-                <div class="rubric-row">
-                  <dt class="rubric-term">WHAT</dt>
-                  <dd class="rubric-val">Personal portfolio site paired with a persistent visit counter that survives full UI rewrites.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">WHY</dt>
-                  <dd class="rubric-val">Wanted a clean, fast home on the web where I can experiment with layouts and completely swap out the frontend without losing visit history.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">HOW</dt>
-                  <dd class="rubric-val">Static HTML/CSS/JS frontend deployed on Vercel, connected to a serverless api/visits.ts endpoint backed by Redis.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">PROBLEM</dt>
-                  <dd class="rubric-val">Standard static counters reset or tie into the UI layer, and switching from gtm.js to standard gtag/js was needed so GA4 Realtime tracked cleanly.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">LEARNED</dt>
-                  <dd class="rubric-val">Decoupling state (Redis) from presentation lets you redesign aggressively without breaking live data.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">INSPECT</dt>
-                  <dd class="rubric-val">
-                    <a
-                      class="rubric-link"
-                      href="https://github.com/h4z1q/haziq-portfolio"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >View Source &#8599;</a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 02 -->
-      <div class="work-row">
-        <button
-          type="button"
-          class="work-trigger"
-          aria-expanded="false"
-          aria-controls="work-panel-02"
-        >
-          <span class="work-num">02</span>
-          <span class="work-main">
-            <span class="work-title">Linux &amp; Gaming Configs</span>
-            <span class="work-stack">Python &middot; Fabric &middot; Carl-bot</span>
-          </span>
-          <span class="work-status">Local / Private</span>
-          <span class="work-cue" aria-hidden="true">+</span>
-        </button>
-
-        <div class="work-panel" id="work-panel-02" aria-hidden="true" inert>
-          <div class="work-panel-inner">
-            <div class="work-panel-body">
-              <dl class="rubric-list">
-                <div class="rubric-row">
-                  <dt class="rubric-term">WHAT</dt>
-                  <dd class="rubric-val">My local Minecraft 1.21.11 Fabric setup, Discord moderation regex rules, and daily Python utilities.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">WHY</dt>
-                  <dd class="rubric-val">Built to automate repetitive server moderation and keep my Linux Mint gaming environment clean and reproducible.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">HOW</dt>
-                  <dd class="rubric-val">Python scripts, Fabric mod configs, and Carl-bot / YAGPDB regex filters.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">PROBLEM</dt>
-                  <dd class="rubric-val">Managing compatibility across Fabric updates and tuning regex filters to avoid false positives on Discord.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">LEARNED</dt>
-                  <dd class="rubric-val">Small, focused scripts and well-tested filter rules save way more time than bloated all-in-one tools.</dd>
-                </div>
-                <div class="rubric-row">
-                  <dt class="rubric-term">INSPECT</dt>
-                  <dd class="rubric-val rubric-val--muted">Local / Private &mdash; not published yet.</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 03 -->
-      <div class="work-row">
-        <button
-          type="button"
-          class="work-trigger"
-          aria-expanded="false"
-          aria-controls="work-panel-03"
-        >
-          <span class="work-num">03</span>
-          <span class="work-main">
-            <span class="work-title">Next Build</span>
-            <span class="work-stack">TBD</span>
-          </span>
-          <span class="work-status">In Progress</span>
-          <span class="work-cue" aria-hidden="true">+</span>
-        </button>
-
-        <div class="work-panel" id="work-panel-03" aria-hidden="true" inert>
-          <div class="work-panel-inner">
-            <div class="work-panel-body">
-              <p class="work-wip-note">In progress. Next public build and full breakdown will drop here.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
+  <!-- TOOLS STRIP -->
+  <section class="container tools-section reveal" id="tools">
     <div class="tools-wrap">
-      <span class="tools-label">Core Environment</span>
+      <span class="tools-label">Tools I Use</span>
       <div class="tools-list" role="list">
         <span class="tool-chip" role="listitem">HTML/CSS/JS</span>
         <span class="tool-chip" role="listitem">Python</span>
@@ -1539,23 +1451,23 @@
     </div>
   </section>
 
-  <!-- 5. CLOSING AFTERLIGHT TEMPLE SCENE (00:11 - 00:13) -->
-  <section class="afterlight reveal" id="afterlight" data-chapter="04" aria-label="Afterlight finale">
+  <!-- 4. CLOSING SCENE -->
+  <section class="afterlight reveal" id="afterlight" data-chapter="04" aria-label="Source and persistence note">
     <div class="afterlight-bg">
-      <img src="/assets/temple-afterlight.jpg" alt="Nocturnal wooden temple with illuminated shoji screens beneath a red crescent moon" loading="lazy" />
+      <img src="/assets/temple-afterlight.jpg" alt="Wooden building with warm lit screens under a red crescent moon" loading="lazy" />
     </div>
     <div class="afterlight-glow" aria-hidden="true"></div>
     <div class="afterlight-vignette" aria-hidden="true"></div>
 
     <div class="afterlight-inner">
       <div class="afterlight-card">
-        <div class="afterlight-kicker">Chapter 04 &middot; Afterlight</div>
+        <div class="afterlight-kicker">04 &middot; Decoupled State</div>
         <p>
-          Every layout iteration is temporary—the database behind it isn't. Wipe the frontend, swap the theme, and the counter keeps ticking.
+          The frontend can be wiped and rewritten whenever. The visit count stays saved in Redis on Vercel.
         </p>
         <div class="intro-actions">
           <button type="button" class="btn-ghost btn-ghost--accent" id="ignite-btn">
-            Ignite Shoji Glow
+            Toggle Light
           </button>
           <a
             class="btn-ghost"
@@ -1566,7 +1478,7 @@
         </div>
       </div>
 
-      <div class="afterlight-vertical" aria-hidden="true">AFTERLIGHT</div>
+      <div class="afterlight-vertical" aria-hidden="true">HAZIQ</div>
     </div>
   </section>
 
@@ -1579,7 +1491,7 @@
           <span>VISITS LOGGED:</span>
           <span id="visit-count">#___</span>
         </div>
-        <span class="footer-note">Decoupled from UI &mdash; wipe the code, the record stays.</span>
+        <span class="footer-note">Saved in Redis &mdash; wipe the frontend, count stays.</span>
       </div>
 
       <div class="footer-links">
@@ -1638,99 +1550,181 @@
     })();
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
     /* =========================================================================
-       2. MULTI-LAYER HERO SCROLL PARALLAX + CURSOR LANTERN GLOW
+       2. SINGLE 60FPS rAF LOOP: LERPED PARALLAX + PRECISION CURSOR + EMBERS
        ========================================================================= */
-    if (!prefersReducedMotion) {
-      const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
-      const glowEl = document.getElementById('cursor-glow');
-      let ticking = false;
+    (function initRenderLoop() {
+      if (prefersReducedMotion) return;
 
-      const updateParallax = () => {
-        const y = window.scrollY;
-        if (y < window.innerHeight * 1.35) {
-          parallaxEls.forEach((el) => {
-            const speed = parseFloat(el.getAttribute('data-parallax') || '0');
-            el.style.transform = `translate3d(0, ${(y * speed).toFixed(2)}px, 0)`;
-          });
-        }
-        ticking = false;
-      };
+      // Lerped parallax state
+      const parallaxLayers = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
+        el,
+        speed: parseFloat(el.getAttribute('data-parallax') || '0'),
+      }));
+      let targetScrollY = window.scrollY;
+      let currentScrollY = targetScrollY;
 
       window.addEventListener('scroll', () => {
-        if (!ticking) {
-          requestAnimationFrame(updateParallax);
-          ticking = true;
-        }
+        targetScrollY = window.scrollY;
       }, { passive: true });
 
-      window.addEventListener('pointermove', (e) => {
-        if (!glowEl) return;
-        glowEl.style.setProperty('--mx', `${e.clientX}px`);
-        glowEl.style.setProperty('--my', `${e.clientY}px`);
-      }, { passive: true });
-    }
+      // Precision dot + 24px hairline ring cursor state
+      const dotEl = document.getElementById('cursor-dot');
+      const ringEl = document.getElementById('cursor-ring');
+      let targetMouseX = -100;
+      let targetMouseY = -100;
+      let dotX = -100;
+      let dotY = -100;
+      let ringX = -100;
+      let ringY = -100;
+      let cursorActive = false;
 
-    /* =========================================================================
-       3. FLOATING CRIMSON EMBERS CANVAS
-       ========================================================================= */
-    (function initEmbers() {
+      if (isFinePointer && dotEl && ringEl) {
+        window.addEventListener('pointermove', (e) => {
+          targetMouseX = e.clientX;
+          targetMouseY = e.clientY;
+          if (!cursorActive) {
+            dotX = ringX = targetMouseX;
+            dotY = ringY = targetMouseY;
+            cursorActive = true;
+            document.body.classList.add('cursor-visible');
+          }
+          const isInteractive = Boolean(e.target && e.target.closest('a, button'));
+          document.body.classList.toggle('cursor-hover', isInteractive);
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursorActive = false;
+          document.body.classList.remove('cursor-visible', 'cursor-hover');
+        });
+      }
+
+      // Halved ember particle canvas (18 desktop / 10 mobile)
       const canvas = document.getElementById('ember-canvas');
-      if (!canvas || prefersReducedMotion) return;
-
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
+      const ctx = canvas ? canvas.getContext('2d') : null;
       let width = 0;
       let height = 0;
       let emberBoost = 1;
-      const COUNT = 38;
       const particles = [];
 
-      const resize = () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      };
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
+      if (canvas && ctx) {
+        const count = window.innerWidth < 768 ? 10 : 18;
+        const resize = () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        };
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
 
-      for (let i = 0; i < COUNT; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 1.9 + 0.7,
-          vy: -(Math.random() * 0.45 + 0.18),
-          vx: (Math.random() - 0.5) * 0.25,
-          alpha: Math.random() * 0.55 + 0.2,
-          warm: Math.random() > 0.35,
-        });
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.8 + 0.7,
+            vy: -(Math.random() * 0.42 + 0.16),
+            vx: (Math.random() - 0.5) * 0.22,
+            alpha: Math.random() * 0.5 + 0.2,
+            warm: Math.random() > 0.35,
+          });
+        }
       }
 
       window.__setEmberBoost = (val) => { emberBoost = val; };
 
-      const frame = () => {
-        ctx.clearRect(0, 0, width, height);
-        for (const p of particles) {
-          p.x += p.vx * emberBoost;
-          p.y += p.vy * emberBoost;
-          if (p.y < -10) {
-            p.y = height + 10;
-            p.x = Math.random() * width;
-          }
-          if (p.x < -10) p.x = width + 10;
-          if (p.x > width + 10) p.x = -10;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.warm
-            ? `rgba(217, 56, 58, ${Math.min(0.9, p.alpha * emberBoost)})`
-            : `rgba(242, 184, 114, ${Math.min(0.85, p.alpha * emberBoost)})`;
-          ctx.fill();
+      function tick() {
+        // 1) Lerp scroll parallax (transform3d only)
+        currentScrollY += (targetScrollY - currentScrollY) * 0.08;
+        if (Math.abs(targetScrollY - currentScrollY) < 0.05) {
+          currentScrollY = targetScrollY;
         }
-        requestAnimationFrame(frame);
+        if (currentScrollY < window.innerHeight * 1.45) {
+          for (let i = 0; i < parallaxLayers.length; i++) {
+            const layer = parallaxLayers[i];
+            const y = (currentScrollY * layer.speed).toFixed(2);
+            layer.el.style.transform = `translate3d(0, ${y}px, 0)`;
+          }
+        }
+
+        // 2) Lerp precision cursor dot & hairline ring
+        if (cursorActive && dotEl && ringEl) {
+          dotX += (targetMouseX - dotX) * 0.45;
+          dotY += (targetMouseY - dotY) * 0.45;
+          ringX += (targetMouseX - ringX) * 0.16;
+          ringY += (targetMouseY - ringY) * 0.16;
+          dotEl.style.transform = `translate3d(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0)`;
+          ringEl.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+        }
+
+        // 3) Lightweight embers
+        if (ctx) {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx * emberBoost;
+            p.y += p.vy * emberBoost;
+            if (p.y < -8) {
+              p.y = height + 8;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -8) p.x = width + 8;
+            if (p.x > width + 8) p.x = -8;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.warm
+              ? `rgba(217, 56, 58, ${Math.min(0.85, p.alpha * emberBoost)})`
+              : `rgba(242, 184, 114, ${Math.min(0.8, p.alpha * emberBoost)})`;
+            ctx.fill();
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+
+    /* =========================================================================
+       3. STICKY HORIZONTAL EDITORIAL SPLIT: CROSSFADE ARTWORK ON SCROLL
+       ========================================================================= */
+    (function initStickyShowcase() {
+      const chapters = Array.from(document.querySelectorAll('.project-chapter'));
+      const frames = Array.from(document.querySelectorAll('[data-stage-frame]'));
+      const dots = Array.from(document.querySelectorAll('[data-stage-dot]'));
+      const stageNum = document.getElementById('stage-num');
+      const stageTitle = document.getElementById('stage-title');
+
+      if (!chapters.length) return;
+
+      const setActiveChapter = (chapterEl) => {
+        const idx = chapterEl.getAttribute('data-project-idx');
+        const num = chapterEl.getAttribute('data-project-num');
+        const title = chapterEl.getAttribute('data-project-title');
+
+        chapters.forEach((c) => c.classList.toggle('is-active', c === chapterEl));
+        frames.forEach((f) => f.classList.toggle('is-active', f.getAttribute('data-stage-frame') === idx));
+        dots.forEach((d) => d.classList.toggle('is-active', d.getAttribute('data-stage-dot') === idx));
+
+        if (stageNum && num) stageNum.textContent = num;
+        if (stageTitle && title) stageTitle.textContent = title;
       };
-      requestAnimationFrame(frame);
+
+      if ('IntersectionObserver' in window) {
+        const projectObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveChapter(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.25,
+          rootMargin: '-28% 0px -32% 0px',
+        });
+
+        chapters.forEach((ch) => projectObs.observe(ch));
+      }
     })();
 
     /* =========================================================================
@@ -1777,49 +1771,15 @@
     })();
 
     /* =========================================================================
-       5. WORK RUBRIC ACCORDION & SHOWCASE JUMP-TO-OPEN
-       ========================================================================= */
-    function setWorkRowOpen(trigger, open) {
-      const panelId = trigger.getAttribute('aria-controls');
-      const panel = document.getElementById(panelId);
-      if (!panel) return;
-
-      trigger.setAttribute('aria-expanded', String(open));
-      panel.classList.toggle('is-open', open);
-      panel.setAttribute('aria-hidden', String(!open));
-      panel.inert = !open;
-
-      const cue = trigger.querySelector('.work-cue');
-      if (cue) cue.textContent = open ? '−' : '+';
-    }
-
-    document.querySelectorAll('.work-trigger').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
-        setWorkRowOpen(trigger, !isOpen);
-      });
-    });
-
-    document.querySelectorAll('[data-open-case]').forEach((card) => {
-      card.addEventListener('click', () => {
-        const panelId = card.getAttribute('data-open-case');
-        const trigger = document.querySelector(`[aria-controls="${panelId}"]`);
-        if (!trigger) return;
-        setWorkRowOpen(trigger, true);
-        trigger.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-      });
-    });
-
-    /* =========================================================================
-       6. AFTERLIGHT SHOJI GLOW TOGGLE & DISCORD CLICK-TO-COPY
+       5. SHOJI LIGHT TOGGLE & DISCORD CLICK-TO-COPY
        ========================================================================= */
     const igniteBtn = document.getElementById('ignite-btn');
     const afterlightEl = document.getElementById('afterlight');
     if (igniteBtn && afterlightEl) {
       igniteBtn.addEventListener('click', () => {
         const isLit = afterlightEl.classList.toggle('is-lit');
-        igniteBtn.textContent = isLit ? 'Dim Shoji Glow' : 'Ignite Shoji Glow';
-        if (window.__setEmberBoost) window.__setEmberBoost(isLit ? 1.85 : 1);
+        igniteBtn.textContent = isLit ? 'Dim Light' : 'Toggle Light';
+        if (window.__setEmberBoost) window.__setEmberBoost(isLit ? 1.8 : 1);
       });
     }
 
